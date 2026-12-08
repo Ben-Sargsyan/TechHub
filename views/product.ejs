@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TechHub — Product</title>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/product.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+        </div>
+
+        <div class="header-actions">
+
+            <a href="/favorites/list">
+                <button class="header-icon">
+
+                    <svg
+                            id="heart"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <path
+                                d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+                    </svg>
+
+                </button>
+            </a>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="product-page">
+
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="#" id="category">Smartphones</a>
+        <span>›</span>
+        <strong id="productName">iPhone 15 Pro 256GB</strong>
+    </div>
+
+    <section class="product-main">
+
+        <div class="product-gallery">
+
+            <div class="main-image">
+                <img
+                        src=""
+                        alt="#"
+                        id="mainProductImage"
+                >
+            </div>
+
+            <div class="product-thumbnails">
+
+                <button class="thumbnail active">
+                    <img src="" alt="#" id="phone1">
+                </button>
+
+                <button class="thumbnail">
+                    <img src="" alt="" class="photos">
+                </button>
+
+                <button class="thumbnail">
+                    <img src="" alt="" class="photos">
+                </button>
+
+                <button class="thumbnail">
+                    <img src="" alt="" class="photos">
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="product-info">
+
+            <div class="product-title-row">
+
+                <h1 id="product"></h1>
+
+                <button class="product-favorite">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <ul class="product-specifications">
+                <li><span class="spec-label">Display</span> <span class="spec-value" id="display"></span></li>
+                <li><span class="spec-label">Processor</span> <span class="spec-value" id="processor"></span></li>
+                <li><span class="spec-label">RAM</span> <span class="spec-value" id="ram"></span></li>
+                <li><span class="spec-label">Storage</span> <span class="spec-value" id="storage"></span></li>
+                <li><span class="spec-label">Camera</span> <span class="spec-value" id="camera"></span></li>
+                <li><span class="spec-label">Battery</span> <span class="spec-value" id="battery"></span></li>
+                <li><span class="spec-label">Weight</span> <span class="spec-value" id="weight"></span></li>
+                <li><span class="spec-label">OS</span> <span class="spec-value" id="os"></span></li>
+                <li><span class="spec-label">Color</span> <span class="spec-value" id="color"></span></li>
+            </ul>
+            <br>
+            <button class="shop" type="button">
+    <span class="shop-icon">
+        <i class="fa-solid fa-cart-shopping"></i>
+    </span>
+
+                <span class="shop-text">Add to cart</span>
+            </button>
+
+        </div>
+
+
+    </section>
+
+    <section class="stores-section">
+
+        <h2>Compare prices in stores</h2>
+
+        <div class="stores-list">
+
+            <div class="store-row">
+   </div>
+
+
+
+        </div>
+
+    </section>
+
+    <section class="product-description">
+
+        <h2>Product Description</h2>
+
+        <p id="description">
+
+        </p>
+
+    </section>
+
+</main>
+
+<script src="/js/product.js"></script>
+</body>
+</html>

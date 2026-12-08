@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TechHub — Products</title>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/products.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+
+            <input
+                    type="text"
+                    placeholder="Search for products, brands and more..."
+            >
+
+            <button class="search-btn">
+
+                <svg
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                >
+                    <path
+                            d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
+                            stroke="white"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                    />
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="header-actions">
+
+            <a href="/favorites/list">
+                <button class="header-icon">
+
+                    <svg
+                            id="heart"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <path
+                                d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+                    </svg>
+
+                </button>
+            </a>
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="category-page">
+
+    <div class="category-breadcrumbs">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span id="category">Smartphones</span>
+    </div>
+
+    <div class="category-heading">
+        <div>
+            <h1 id="category2">Smartphones</h1>
+            <span class="products-count"></span>
+        </div>
+    </div>
+
+
+    <div class="category-content">
+
+        <aside class="filters-sidebar">
+
+            <div class="filters-header">
+                <h3>Filters</h3>
+            </div>
+
+            <div class="filter-section">
+
+                <div class="filter-title">
+                    <span>Stores</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="filter-options">
+
+                </div>
+
+            </div>
+
+            <div class="filter-section">
+
+                <div class="filter-title">
+                    <span>Brand</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div id="brand-filter-options" class="filter-options">
+
+                </div>
+
+            </div>
+
+            <div class="filter-section">
+
+                <div class="filter-title">
+                    <span>Price (AMD)</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="price-filter">
+
+                    <div class="price-values">
+                        <span>0</span>
+                        <span>1,000,000+</span>
+                    </div>
+
+                    <div class="range-wrapper">
+                        <div class="range-track"></div>
+                        <div class="range-active"></div>
+
+                        <span class="range-point left"></span>
+                        <span class="range-point right"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="filter-section-storage">
+
+                <div class="filter-title">
+                    <span>Storage</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="filter-options-storage">
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="128 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>128 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="256 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>256 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="512 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>512 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="1 TB">
+                        <span class="custom-checkbox"></span>
+                        <span>1 TB</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="filter-section-ram">
+
+                <div class="filter-title">
+                    <span>RAM</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="filter-options-ram">
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="4 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>4 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="6 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>6 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="8 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>8 GB</span>
+                    </label>
+
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="12 GB">
+                        <span class="custom-checkbox"></span>
+                        <span>12 GB</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <section class="products-section">
+
+            <div class="products-toolbar">
+
+                <div class="toolbar-left">
+                    <span>Filters</span>
+                    <button class="mobile-filter-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-right">
+
+                    <label for="sortProducts">Sort by:</label>
+
+                    <select id="sortProducts">
+                        <option value="popular">Popularity</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="products-list">
+
+            </div>
+
+            <div class="products-pagination">
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+<script src="/js/products.js"></script>
+</body>
+</html>

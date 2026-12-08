@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TechHub — Verify Email</title>
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+            rel="stylesheet"
+            href="/stylesheets/verify.css"
+    >
+
+</head>
+
+<body>
+
+<div class="page">
+    <header class="header">
+
+        <a href="/" class="logo">
+
+            <img
+                    src="/image/logo.png"
+                    alt="TechHub"
+            >
+
+        </a>
+
+    </header>
+    <main class="verify-section">
+
+        <div class="verify-card">
+
+            <div class="email-icon">
+                <img class="email_iconka" src="/image/gmail.png" alt="#">
+            </div>
+
+            <h1>
+                Verify Your Email
+            </h1>
+            <p class="description">
+
+                We've sent a 6-digit verification code to
+
+            </p>
+
+            <p class="email">
+
+                <%= email %>
+
+            </p>
+
+
+            <p class="instruction">
+
+                Please enter the code below to verify your email address.
+
+            </p>
+
+            <form
+                    id="activateForm"
+                    class="verify-form"
+            >
+
+                <div class="code-inputs">
+
+                    <input
+                            type="text"
+                            name="code1"
+                            maxlength="1"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            class="digit"
+                    >
+
+                    <input
+                            type="text"
+                            name="code2"
+                            maxlength="1"
+                            inputmode="numeric"
+                            class="digit"
+                    >
+
+                    <input
+                            type="text"
+                            name="code3"
+                            maxlength="1"
+                            inputmode="numeric"
+                            class="digit"
+                    >
+
+                    <input
+                            type="text"
+                            name="code4"
+                            maxlength="1"
+                            inputmode="numeric"
+                            class="digit"
+                    >
+
+                    <input
+                            type="text"
+                            name="code5"
+                            maxlength="1"
+                            inputmode="numeric"
+                            class="digit"
+                    >
+
+                    <input
+                            type="text"
+                            name="code6"
+                            maxlength="1"
+                            inputmode="numeric"
+                            class="digit"
+                    >
+
+                </div>
+
+
+                <button
+                        type="submit"
+                        class="verify-button"
+                >
+                    Verify Email
+                </button>
+
+            </form>
+
+            <div class="resend">
+
+    <span>
+        Didn't receive the code?
+    </span>
+
+                <button
+                        type="button"
+                        id="resendCode"
+                        class="resend-button"
+                >
+                    Resend code
+                </button>
+
+                <span
+                        class="timer"
+                        id="timer"
+                >
+        (50s)
+    </span>
+
+            </div>
+
+            <a
+                    href="/login"
+                    class="back-login"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to login
+
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/js/activate.js">
+</script>
+</body>
+
+</html>

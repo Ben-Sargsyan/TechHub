@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+          user-scalable=no,
+          initial-scale=1.0,
+          maximum-scale=1.0,
+          minimum-scale=1.0">
+
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TechHub — Profile</title>
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/profile.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+
+        </div>
+
+        <div class="header-actions">
+
+            <a href="/favorites/list">
+            <button class="header-icon">
+
+                <svg
+                        id="heart"
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                >
+                    <path
+                            d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                            stroke="#344054"
+                            stroke-width="1.7"
+                    />
+                </svg>
+
+            </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="profile-page">
+
+    <div class="profile-container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Profile</span>
+        </div>
+
+        <div class="profile-layout">
+
+            <aside class="profile-sidebar">
+
+                <nav class="profile-menu">
+
+                    <a href="/profile" class="profile-menu-item active">
+                        <i class="fa-regular fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="/orders" class="profile-menu-item" id="orders">
+                        <i class="fa-regular fa-clipboard"></i>
+                        <span>Orders</span>
+                    </a>
+
+                    <a href="/favorites/list" class="profile-menu-item">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>My Favorites</span>
+                    </a>
+
+                    <a href="/comparison/compare" class="profile-menu-item">
+                        <i class="fa-solid fa-table-columns"></i>
+                        <span>My Comparison</span>
+                    </a>
+
+                    <a href="/payment-methods/add" class="profile-menu-item">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span>Payment Methods</span>
+                    </a>
+
+                    <button class="profile-menu-item logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <section class="profile-content">
+
+                <div class="profile-card profile-main-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+                            <h1>My Profile</h1>
+
+                            <p>
+                                Manage your personal information and account settings.
+                            </p>
+                        </div>
+
+                        <button class="edit-profile-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="user-profile-info">
+
+                        <div class="profile-avatar-wrapper">
+
+                            <img
+                                    src=""
+                                    alt="Profile avatar"
+                                    class="profile-avatar"
+                            >
+
+                            <button
+                                    type="button"
+                                    class="change-avatar-btn"
+                            >
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+
+                        </div>
+
+
+                        <div class="user-info">
+
+                            <h2 class="fullName"></h2>
+
+                            <div class="user-email">
+
+                                <span class="userEmail"></span>
+
+                                <span class="verified">
+                Verified
+                <i class="fa-solid fa-check"></i>
+            </span>
+
+                            </div>
+
+
+                            <div class="user-meta">
+
+                                <div class="meta-item">
+
+                                    <i class="fa-regular fa-calendar"></i>
+
+                                    <div>
+                                        <span>Member since</span>
+                                        <strong class="birthDate"></strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="meta-item">
+
+                                    <i class="fa-solid fa-tag"></i>
+
+                                    <div>
+                                        <span>Role</span>
+                                        <strong class="userRole"></strong>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="profile-card personal-card">
+
+                    <h2>Personal Information</h2>
+
+
+                    <div class="personal-grid">
+
+                        <div class="personal-item">
+
+                            <span>Full Name</span>
+
+                            <strong class="nameFull">
+                            </strong>
+
+                        </div>
+
+
+                        <div class="personal-item">
+
+                            <span>Email Address</span>
+
+                            <strong class="emailUser">
+                            </strong>
+
+                        </div>
+
+
+                        <div class="personal-item">
+
+                            <span>Phone Number</span>
+
+                            <strong class="phone">
+                            </strong>
+
+                        </div>
+
+
+                        <div class="personal-item">
+
+                            <span>Date of Birth</span>
+
+                            <strong class="dateBirth">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="password-row">
+                        <a href="/users/forgot-password">
+                        <button class="change-password-btn">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Change Password
+
+                        </button>
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+<div class="avatar-modal" id="avatarModal">
+
+    <div class="avatar-modal-overlay"></div>
+
+    <div class="avatar-modal-content">
+
+        <div class="avatar-modal-header">
+
+            <div>
+                <h2>Change Profile Photo</h2>
+                <p>Upload a new photo for your profile.</p>
+            </div>
+
+            <button
+                    type="button"
+                    class="avatar-modal-close"
+                    id="closeAvatarModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="avatar-modal-body">
+
+            <div class="avatar-preview-wrapper">
+
+                <img
+                        src=""
+                        alt="Avatar preview"
+                        class="avatar-preview"
+                        id="avatarPreview"
+                >
+
+                <div class="avatar-preview-placeholder" id="avatarPlaceholder">
+
+                    <i class="fa-regular fa-user"></i>
+
+                </div>
+
+            </div>
+
+            <input
+                    type="file"
+                    id="avatarInput"
+                    class="avatar-input"
+                    accept="image/png,image/jpeg,image/jpg,image/webp"
+            >
+
+            <label
+                    for="avatarInput"
+                    class="avatar-select-btn"
+            >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <span>Choose Image</span>
+            </label>
+
+
+            <p class="avatar-file-name" id="avatarFileName">
+                No image selected
+            </p>
+
+            <p class="avatar-file-hint">
+                JPG, PNG or WEBP. Maximum size 5 MB.
+            </p>
+
+        </div>
+
+
+        <div class="avatar-modal-footer">
+
+            <button
+                    type="button"
+                    class="avatar-cancel-btn"
+                    id="cancelAvatarUpload"
+            >
+                Cancel
+            </button>
+
+            <button
+                    type="button"
+                    class="avatar-upload-btn"
+                    id="uploadAvatarBtn"
+                    disabled
+            >
+                <i class="fa-solid fa-upload"></i>
+                Upload
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="edit-profile-modal" id="editProfileModal">
+
+    <div class="edit-profile-overlay"></div>
+
+    <div class="edit-profile-content">
+
+        <div class="edit-profile-header">
+
+            <div>
+                <h2>Edit Profile</h2>
+                <p>Update your personal information.</p>
+            </div>
+
+            <button
+                    type="button"
+                    class="edit-profile-close"
+                    id="closeEditProfileModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="editProfileForm">
+
+            <div class="edit-profile-body">
+
+                <div class="edit-form-group">
+
+                    <label for="editFullName">
+                        Full Name
+                    </label>
+
+                    <input
+                            type="text"
+                            id="editFullName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                    >
+
+                </div>
+
+                <div class="edit-form-group">
+
+                    <label for="editEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                            type="email"
+                            id="editEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                    >
+
+                </div>
+
+                <div class="edit-form-group">
+
+                    <label for="editPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                            type="tel"
+                            id="editPhone"
+                            name="phoneNumber"
+                            placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+                <div class="edit-form-group">
+
+                    <label for="editBirthDate">
+                        Date of Birth
+                    </label>
+
+                    <input
+                            type="date"
+                            id="editBirthDate"
+                            name="birthDate"
+                    >
+
+                </div>
+
+            <div class="edit-profile-footer">
+
+                <button
+                        type="button"
+                        class="edit-cancel-btn"
+                        id="cancelEditProfile"
+                >
+                    Cancel
+                </button>
+
+                <button
+                        type="submit"
+                        class="edit-save-btn"
+                        id="saveProfileBtn"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
+<script src="/js/profile.js"></script>
+</body>
+</html>

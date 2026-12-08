@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechHub — Support</title>
+
+    <link rel="stylesheet" href="/stylesheets/admin-chat.css">
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/admin-chat.js" defer></script>
+</head>
+<body>
+<header class="header">
+
+    <div class="container header-container">
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+
+        <div class="search">
+
+        </div>
+
+        <div class="header-actions">
+            <a href="/favorites/list">
+                <button class="header-icon">
+
+                    <svg
+                            id="heart"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <path
+                                d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+                    </svg>
+
+                </button>
+            </a>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+<div class="container">
+<div class="chat-page">
+
+    <header class="chat-header">
+        <div class="brand-block">
+            <div class="brand-icon">T</div>
+            <div>
+                <h1>TechHub <span>Support</span></h1>
+                <p>Customer Support Center</p>
+            </div>
+        </div>
+
+        <a href="/users/admin" class="back-link">
+            <span>←</span> Back to Admin Panel
+        </a>
+    </header>
+
+    <main class="chat-layout">
+
+        <aside class="conversations-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Messages</h2>
+                    <p>Customer inquiries</p>
+                </div>
+
+                <button
+                        id="refreshConversations"
+                        class="refresh-button"
+                        type="button"
+                        title="Refresh conversations"
+                        aria-label="Refresh conversation list"
+                >↻</button>
+            </div>
+
+            <div id="conversationsList" class="conversations-list">
+                <p class="empty-state">Loading conversations...</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Support Dashboard
+            </div>
+        </aside>
+
+        <section class="messages-panel">
+
+            <div id="chatPlaceholder" class="chat-placeholder">
+                <div class="placeholder-icon">✉</div>
+                <h2>Your Conversations</h2>
+                <p>
+                    Select a conversation on the left to view messages
+                    and reply to the customer.
+                </p>
+            </div>
+
+            <div id="activeChat" class="active-chat" hidden>
+
+                <div class="active-chat-header">
+
+                    <div class="user-details">
+                        <img src="" alt="#" id="activeUserImage" class="user-avatar">
+                        <h2 id="activeUserName">Customer</h2>
+                    </div>
+
+                    <div class="chat-header-status">
+                        <span class="online-dot"></span>
+                        <span id="activeChatStatus">Open</span>
+                    </div>
+                </div>
+
+                <div class="messages-caption">
+                    <span>Conversation History</span>
+                    <span class="secure-label">TechHub Support</span>
+                </div>
+
+                <div
+                        id="messagesList"
+                        class="messages-list"
+                        aria-live="polite"
+                        aria-label="Conversation messages"
+                ></div>
+
+                <div class="composer-area">
+                    <form id="messageForm" class="message-form">
+                            <textarea
+                                    id="messageInput"
+                                    placeholder="Type your message..."
+                                    maxlength="2000"
+                                    rows="1"
+                                    required
+                                    aria-label="Message text"
+                            ></textarea>
+
+                        <button
+                                id="sendMessageButton"
+                                class="send-button"
+                                type="submit"
+                        >
+                            <span>Send</span>
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </form>
+
+                    <div class="composer-hint">
+                        <span>Maximum 2000 characters</span>
+                        <span>TechHub Customer Support</span>
+                    </div>
+
+                    <p
+                            id="chatNotice"
+                            class="chat-notice"
+                            aria-live="polite"
+                    ></p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+    <footer class="page-footer">
+        © TechHub — Customer Support Center
+    </footer>
+</div>
+</body>
+</html>

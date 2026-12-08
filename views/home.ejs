@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+          user-scalable=no,
+          initial-scale=1.0,
+          maximum-scale=1.0,
+          minimum-scale=1.0">
+
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>TechHub</title>
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/home.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-container">
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+        </div>
+
+        <div class="header-actions">
+
+            <% if (user.role === 'admin') { %>
+
+                <button class="header-icon">
+                    <i
+                            id="admin"
+                            class="fa-solid fa-user-tie"
+                    ></i>
+                </button>
+
+            <% } %>
+
+            <% if (user.role === 'user') { %>
+                    <div class="header-chat">
+                        <a href="/socket-chat"
+                           class="header-icon chat-notification-button"
+                           id="headerChatButton"
+                           aria-label="Open chat"
+                           title="Chat">
+
+                            <i id="chat" class="fa-solid fa-message"></i>
+
+                            <span id="chatNotificationBadge"
+                                  class="chat-notification-badge hidden">0</span>
+                        </a>
+
+                        <div id="chatNotificationDropdown"
+                             class="chat-notification-dropdown hidden">
+
+                            <div class="chat-notification-top">
+                                <div class="chat-notification-heading">
+                <span class="chat-notification-heading-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </span>
+
+                                    <div>
+                                        <h3>Messages</h3>
+                                        <p id="chatNotificationSubtitle">Your conversations</p>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        id="closeChatNotifications"
+                                        class="chat-notification-close"
+                                        aria-label="Close notifications">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+
+                            <div class="chat-notification-summary">
+                                <span>Recent messages</span>
+                                <span id="chatUnreadLabel">0 unread</span>
+                            </div>
+
+                            <div id="chatNotificationList"
+                                 class="chat-notification-list">
+                                <div class="chat-notification-loading">
+                                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                                    <span>Loading messages...</span>
+                                </div>
+                            </div>
+
+                            <a href="/socket-test" class="chat-notification-footer">
+                                Open chat
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                <% } %>
+
+            <button class="header-icon" id="cartsBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </button>
+
+
+            <button class="header-icon">
+
+                <svg
+                        id="heart"
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                >
+                    <path
+                            d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                            stroke="#344054"
+                            stroke-width="1.7"
+                    />
+                </svg>
+
+            </button>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<nav class="categories">
+
+    <div class="container categories-container">
+
+        <p class="category_desc active">
+            All Categories
+        </p>
+
+    </div>
+
+</nav>
+
+<main class="main">
+
+    <div class="container main-container">
+
+        <section class="hero-section">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <h1>
+                        All electronics stores
+                        <br>
+                        in one place
+                    </h1>
+
+                    <p>
+                        Compare prices, find the best deals and
+                        <br>
+                        save time and money.
+                    </p>
+
+                    <a href="/comparison/compare" class="hero-btn">
+                        Start Comparing
+                    </a>
+
+                </div>
+
+
+                <div class="hero-image">
+
+                    <img
+                            class="hero_image"
+                            src="/image/comp3.png"
+                            alt="Electronics"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+
+                    <div class="feature-text">
+                        <h3>Multiple Stores</h3>
+                        <p>in one place</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+
+                    <div class="feature-text">
+                        <h3>Compare Prices</h3>
+                        <p>and save more</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="feature-text">
+                        <h3>Verified Products</h3>
+                        <p>100% authentic</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <div class="feature-text">
+                        <h3>Best Deals</h3>
+                        <p>updated daily</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="popular-categories">
+
+            <div class="section-header">
+
+                <h2>
+                    Popular Categories
+                </h2>
+
+                <a
+                        href="/categories/list"
+                        class="view-all"
+                >
+                    View all
+                </a>
+
+            </div>
+
+
+            <div class="popular-categories-list">
+
+            </div>
+
+        </section>
+
+        <section class="stores-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Our Stores
+                </h2>
+
+                <a
+                        href="/stores/list"
+                        class="view-all"
+                >
+                    View all
+                </a>
+
+            </div>
+
+
+            <div class="stores-list">
+
+            </div>
+
+        </section>
+
+        <section class="popular-products">
+
+            <div class="section-header">
+
+                <h2>
+                    Popular Products
+                </h2>
+
+                <a
+                        href="/products/categories/1"
+                        class="view-all"
+                >
+                    View all
+                </a>
+
+            </div>
+
+
+            <div class="popular-products-list">
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="/" class="footer-logo">
+                <span>Tech</span>Hub
+            </a>
+
+            <p class="footer-description">
+                We bring all electronics stores together
+                so you can compare prices and find
+                the best deals easily.
+            </p>
+
+            <div class="footer-socials">
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Telegram">
+                    <i class="fa-brands fa-telegram-plane"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Categories</h3>
+
+            <ul class="footer-categories">
+            </ul>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>For Users</h3>
+
+            <ul>
+                <li><a href="#">How it works</a></li>
+                <li><a href="#">Favorites</a></li>
+                <li><a href="#">Compare</a></li>
+                <li><a href="#">Stores</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Company</h3>
+
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p class="copyright">
+            © 2026 TechHub. All rights reserved.
+        </p>
+
+        <div class="footer-settings">
+
+            <button class="footer-select">
+                <span>English</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <button class="footer-select">
+                <span>AMD</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</footer>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

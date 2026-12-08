@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechHub — Support Chat</title>
+
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/support-chat.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+
+        </div>
+
+        <div class="header-actions">
+            <a href="/favorites/list">
+                <button class="header-icon">
+
+                    <svg
+                            id="heart"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <path
+                                d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+                    </svg>
+
+                </button>
+            </a>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+<div class="container">
+<div class="support-page">
+
+    <header class="support-header">
+        <a href="/" class="brand">
+            <div class="brand-icon">T</div>
+
+            <div class="brand-text">
+                <h1>TechHub <span>Support</span></h1>
+                <p>We're here to help you</p>
+            </div>
+        </a>
+
+        <a href="/" class="back-link">
+            <span>←</span>
+            <span>Back to Store</span>
+        </a>
+    </header>
+
+    <main class="support-card">
+
+        <section class="chat-topbar">
+            <div class="support-profile">
+                <div class="support-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="support-info">
+                    <h2>Customer Support</h2>
+
+                    <div class="connection-status">
+                        <span class="status-dot"></span>
+                        <span id="status">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="secure-badge">
+                <span class="secure-icon">✓</span>
+                <span>Support Chat</span>
+            </div>
+        </section>
+
+        <section
+                id="messages"
+                class="messages-area"
+                aria-live="polite"
+                aria-label="Chat messages"
+        >
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">✉</div>
+                <h3>Start a conversation</h3>
+                <p>Your messages with TechHub Support will appear here.</p>
+            </div>
+        </section>
+
+        <div class="chat-divider"></div>
+
+        <section class="composer-section">
+            <form id="chatForm" class="message-form">
+                <div class="input-wrapper">
+                    <textarea
+                            id="messageInput"
+                            placeholder="Write your message here..."
+                            maxlength="2000"
+                            rows="1"
+                            required
+                            aria-label="Write your message"
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span>Press Enter to send</span>
+                        <span id="characterCount">0 / 2000</span>
+                    </div>
+                </div>
+
+                <button
+                        id="sendButton"
+                        class="send-button"
+                        type="submit"
+                        aria-label="Send message"
+                        title="Send message"
+                >
+                    <span>Send message</span>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+                </button>
+            </form>
+
+            <p id="chatNotice" class="chat-notice" aria-live="polite"></p>
+
+            <div class="composer-bottom">
+                <span>Powered by <strong>TechHub</strong></span>
+                <span>Maximum 2000 characters</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © <span id="currentYear"></span> TechHub. All rights reserved.
+    </footer>
+
+</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/socket-test.js"></script>
+</body>
+</html>

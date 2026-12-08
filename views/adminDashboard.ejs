@@ -1,0 +1,3465 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TechHub — Admin Dashboard</title>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <div>
+                <h2>TechHub</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+
+        <nav class="admin-nav">
+
+            <div class="admin-nav-items notification-nav-item">
+                <div class="notification-nav-label">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+
+                <button
+                        type="button"
+                        id="notificationBell"
+                        class="notification-bell"
+                        aria-label="Open notifications"
+                >
+                    <span id="notificationBadge" class="notification-badge hidden">0</span>
+                </button>
+
+                <div id="notificationDropdown" class="notification-dropdown hidden">
+                    <div class="notification-header">
+                        <strong class="notification-strong">Notifications</strong>
+                        <span id="notificationCount">0 unread</span>
+                    </div>
+
+                    <div id="notificationList" class="notification-list">
+                        <p class="notification-empty">Loading notifications...</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="admin-nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="categories">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="brands">
+                <i class="fa-solid fa-tag"></i>
+                <span>Brands</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="products">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="stores">
+                <i class="fa-solid fa-store"></i>
+                <span>Stores</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="orders">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="#" class="admin-nav-item" data-page="users">
+                <i class="fa-solid fa-user"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/conversations/page" class="admin-nav-items">
+                <i class="fa-solid fa-message"></i>
+                <span>Chat</span>
+            </a>
+
+        </nav>
+
+
+        <a href="#" class="admin-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+
+            <h1 id="pageTitle">Admin Dashboard</h1>
+
+            <div class="admin-user">
+
+                <div class="admin-user-avatar">
+                    <img id="user-avatar" src="" alt="#">
+                </div>
+
+                <span id="username"></span>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+        <section class="admin-page active-page" id="dashboardPage">
+
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon categories-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <i class="fa-solid fa-chart-column stat-small-icon"></i>
+
+                    </div>
+
+                    <div class="stat-title">
+                        Categories
+                    </div>
+
+                    <div class="stat-number">
+
+                    </div>
+
+                    <div class="stat-description">
+                        Total Categories
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon brands-icon">
+                            <i class="fa-solid fa-tag"></i>
+                        </div>
+
+                        <i class="fa-solid fa-chart-column stat-small-icon"></i>
+
+                    </div>
+
+                    <div class="stat-title">
+                        Brands
+                    </div>
+
+                    <div id="brands" class="stat-number">
+
+                    </div>
+
+                    <div class="stat-description">
+                        Total Brands
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon products-icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <i class="fa-solid fa-chart-column stat-small-icon"></i>
+
+                    </div>
+
+                    <div class="stat-title">
+                        Products
+                    </div>
+
+                    <div id="products" class="stat-number">
+
+                    </div>
+
+                    <div class="stat-description">
+                        Total Products
+                    </div>
+
+                </div>
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stores-icon">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+
+                        <i class="fa-solid fa-chart-column stat-small-icon"></i>
+
+                    </div>
+
+                    <div class="stat-title">
+                        Stores
+                    </div>
+
+                    <div id="stores" class="stat-number">
+
+                    </div>
+
+                    <div class="stat-description">
+                        Total Stores
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="recent-products">
+
+
+                <div class="recent-products-header">
+
+                    <h2>Recent Products</h2>
+
+                    <a href="/products">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="products-table-wrapper">
+                    <table class="products-table">
+
+                        <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentProductsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+        <section class="admin-page" id="categoriesPage">
+            <div class="category-modal-overlay" id="categoryModal">
+
+                <div class="category-modal">
+                    <div class="category-modal-header">
+
+                        <button
+                                type="button"
+                                class="category-modal-back"
+                                id="closeCategoryModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Add New Category</h2>
+
+                    </div>
+                    <form id="categoryForm">
+                        <div class="category-modal-body">
+
+                            <h3>Category Information</h3>
+                            <div class="category-form-group">
+
+                                <label for="categoryName">
+                                    Category Name
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="categoryName"
+                                        name="name"
+                                        placeholder="Enter category name"
+                                >
+
+                            </div>
+                            <div class="category-form-group">
+
+                                <label>
+                                    Category Icon
+                                </label>
+
+                                <label
+                                        for="categoryIcon"
+                                        class="category-upload"
+                                        id="categoryUpload"
+                                >
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <strong>
+                                        Click to upload icon
+                                    </strong>
+
+                                    <span>
+                            PNG, JPG up to 2MB
+                        </span>
+
+                                    <input
+                                            type="file"
+                                            id="categoryIcon"
+                                            name="icon"
+                                            accept="image/png,image/jpeg,image/jpg"
+                                    >
+
+                                </label>
+
+                            </div>
+                            <div class="category-form-group">
+
+                                <label>
+                                    Preview
+                                </label>
+
+                                <div class="category-preview">
+
+                                    <div class="category-preview-icon">
+
+                                        <img
+                                                id="categoryIconPreview"
+                                                src=""
+                                                alt=""
+                                        >
+
+                                        <i
+                                                class="fa-solid fa-image"
+                                                id="categoryDefaultIcon"
+                                        ></i>
+
+                                    </div>
+
+                                    <span id="categoryPreviewName">
+                            Category name
+                        </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="category-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="category-cancel-btn"
+                                    id="cancelCategory"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="category-create-btn"
+                                    id="createCategory"
+                            >
+                                Create Category
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+            <div class="category-modal-overlay" id="updateCategoryModal">
+
+                <div class="category-modal">
+                    <div class="category-modal-header">
+
+                        <button
+                                type="button"
+                                class="category-modal-back"
+                                id="closeUpdateCategoryModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Update Category</h2>
+
+                    </div>
+                    <form id="updateCategoryForm">
+                        <div class="category-modal-body">
+
+                            <h3>Find Category</h3>
+                            <div class="category-search-group">
+
+                                <label for="updateCategoryId">
+                                    Category ID
+                                </label>
+
+                                <div class="category-search-wrapper">
+
+                                    <input
+                                            type="number"
+                                            id="updateCategoryId"
+                                            placeholder="Enter category ID"
+                                            min="1"
+                                    >
+
+                                    <button
+                                            type="button"
+                                            id="searchCategoryBtn"
+                                            class="category-search-btn"
+                                    >
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        Search
+                                    </button>
+
+                                </div>
+
+                                <small
+                                        id="categorySearchMessage"
+                                        class="category-search-message"
+                                ></small>
+
+                            </div>
+                            <div
+                                    id="updateCategoryFields"
+                                    class="update-category-fields"
+                                    style="display: none;"
+                            >
+
+                                <h3>Category Information</h3>
+                                <div class="category-form-group">
+
+                                    <label for="updateCategoryName">
+                                        Category Name
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="updateCategoryName"
+                                            name="name"
+                                            placeholder="Enter category name"
+                                    >
+
+                                </div>
+                                <div class="category-form-group">
+
+                                    <label>
+                                        Category Icon
+                                    </label>
+
+                                    <label
+                                            for="updateCategoryIcon"
+                                            class="category-upload"
+                                            id="updateCategoryUpload"
+                                    >
+
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                        <strong>
+                                            Click to upload new icon
+                                        </strong>
+
+                                        <span>
+                                PNG, JPG up to 2MB
+                            </span>
+
+                                        <input
+                                                type="file"
+                                                id="updateCategoryIcon"
+                                                name="icon"
+                                                accept="image/png,image/jpeg,image/jpg"
+                                        >
+
+                                    </label>
+
+                                </div>
+                                <div class="category-form-group">
+
+                                    <label>
+                                        Preview
+                                    </label>
+
+                                    <div class="category-preview">
+
+                                        <div class="category-preview-icon">
+
+                                            <img
+                                                    id="updateCategoryIconPreview"
+                                                    src=""
+                                                    alt=""
+                                            >
+
+                                            <i
+                                                    class="fa-solid fa-image"
+                                                    id="updateCategoryDefaultIcon"
+                                            ></i>
+
+                                        </div>
+
+                                        <span id="updateCategoryPreviewName">
+                                Category name
+                            </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="category-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="category-cancel-btn"
+                                    id="cancelUpdateCategory"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="category-create-btn"
+                                    id="submitCategoryBtn"
+                                    disabled
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Update Category
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="category-modal-overlay" id="deleteCategoryModal">
+
+                <div class="category-modal delete-category-modal">
+                    <div class="category-modal-header">
+
+                        <button
+                                type="button"
+                                class="category-modal-back"
+                                id="closeDeleteCategoryModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Delete Category</h2>
+
+                    </div>
+
+
+                    <div class="category-modal-body">
+
+                        <h3>Find Category</h3>
+
+                        <div class="category-search-group">
+
+                            <label for="deleteCategoryId">
+                                Category ID
+                            </label>
+
+                            <div class="category-search-wrapper">
+
+                                <input
+                                        type="number"
+                                        id="deleteCategoryId"
+                                        placeholder="Enter category ID"
+                                        min="1"
+                                >
+
+                                <button
+                                        type="button"
+                                        id="searchDeleteCategoryBtn"
+                                        class="category-search-btn"
+                                >
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    Search
+                                </button>
+
+                            </div>
+
+                            <small
+                                    id="deleteCategorySearchMessage"
+                                    class="category-search-message"
+                            ></small>
+
+                        </div>
+                        <div
+                                id="deleteCategoryInfo"
+                                class="delete-category-info"
+                                style="display: none;"
+                        >
+
+                            <div class="delete-category-icon">
+
+                                <img
+                                        id="deleteCategoryIcon"
+                                        src=""
+                                        alt=""
+                                >
+
+                                <i
+                                        class="fa-solid fa-image"
+                                        id="deleteCategoryDefaultIcon"
+                                ></i>
+
+                            </div>
+
+
+                            <div class="delete-category-details">
+
+                    <span class="delete-category-label">
+                        Category
+                    </span>
+
+                                <strong id="deleteCategoryName">
+                                    Category name
+                                </strong>
+
+                                <span>
+                        ID:
+                        <b id="deleteCategoryFoundId"></b>
+                    </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="category-modal-footer">
+
+                        <button
+                                type="button"
+                                class="category-cancel-btn"
+                                id="cancelDeleteCategory"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                                type="button"
+                                class="delete-confirm-btn"
+                                id="confirmDeleteCategory"
+                                disabled
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Delete Category
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="page-content-header">
+
+                <div>
+                    <h2>Categories</h2>
+                    <p>Manage your product categories.</p>
+                </div>
+
+                <div class="categories-actions">
+
+                    <button class="admin-action-btn update-btn" id="updateCategoryBtn">
+                        <i class="fa-solid fa-pen"></i>
+                        Update
+                    </button>
+
+                    <button class="admin-action-btn delete-btn" id="deleteCategoryBtn">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+
+                    <button class="admin-add-btn" id="addCategoryBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Category
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-content-card categories-card">
+
+                <div class="categories-card-header">
+                    <div>
+                        <h3>All Categories</h3>
+                        <p>Manage all your product categories.</p>
+                    </div>
+
+                    <span class="categories-count" id="categoriesCount">
+            0 categories
+        </span>
+                </div>
+
+                <div class="categories-grid" id="categoriesList">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="admin-page" id="brandsPage">
+
+            <div class="brand-modal-overlay" id="brandModal">
+
+                <div class="brand-modal">
+                    <div class="brand-modal-header">
+
+                        <button
+                                type="button"
+                                class="brand-modal-back"
+                                id="closeBrandModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Add New Brand</h2>
+
+                    </div>
+                    <form id="brandForm">
+
+                        <div class="brand-modal-body">
+
+                            <h3>Brand Information</h3>
+                            <div class="brand-form-group">
+
+                                <label for="brandName">
+                                    Brand Name
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="brandName"
+                                        name="name"
+                                        placeholder="Enter brand name"
+                                >
+
+                            </div>
+                            <div class="brand-form-group">
+
+                                <label>
+                                    Brand Logo
+                                </label>
+
+                                <label
+                                        for="brandLogo"
+                                        class="brand-upload"
+                                >
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <strong>
+                                        Click to upload logo
+                                    </strong>
+
+                                    <span>
+                                PNG, JPG up to 2MB
+                            </span>
+
+                                    <input
+                                            type="file"
+                                            id="brandLogo"
+                                            name="logo"
+                                            accept="image/png,image/jpeg,image/jpg"
+                                    >
+
+                                </label>
+
+                            </div>
+                            <div class="brand-form-group">
+
+                                <label>
+                                    Preview
+                                </label>
+
+                                <div class="brand-preview">
+
+                                    <div class="brand-preview-logo">
+
+                                        <img
+                                                id="brandLogoPreview"
+                                                src=""
+                                                alt=""
+                                        >
+
+                                        <i
+                                                class="fa-solid fa-image"
+                                                id="brandDefaultLogo"
+                                        ></i>
+
+                                    </div>
+
+                                    <span id="brandPreviewName">
+                                Brand name
+                            </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="brand-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="brand-cancel-btn"
+                                    id="cancelBrand"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="brand-create-btn"
+                                    id="createBrand"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                Create Brand
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div
+                    class="brand-modal-overlay"
+                    id="updateBrandModal"
+            >
+
+                <div class="brand-modal">
+                    <div class="brand-modal-header">
+
+                        <button
+                                type="button"
+                                class="brand-modal-back"
+                                id="closeUpdateBrandModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Update Brand</h2>
+
+                    </div>
+
+
+                    <form id="updateBrandForm">
+
+                        <div class="brand-modal-body">
+
+                            <h3>Find Brand</h3>
+                            <div class="brand-search-group">
+
+                                <label for="updateBrandId">
+                                    Brand ID
+                                </label>
+
+                                <div class="brand-search-wrapper">
+
+                                    <input
+                                            type="number"
+                                            id="updateBrandId"
+                                            placeholder="Enter brand ID"
+                                            min="1"
+                                    >
+
+                                    <button
+                                            type="button"
+                                            id="searchBrandBtn"
+                                            class="brand-search-btn"
+                                    >
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        Search
+                                    </button>
+
+                                </div>
+
+                                <small
+                                        id="brandSearchMessage"
+                                        class="brand-search-message"
+                                ></small>
+
+                            </div>
+                            <div
+                                    id="updateBrandFields"
+                                    class="update-brand-fields"
+                                    style="display: none;"
+                            >
+
+                                <h3>Brand Information</h3>
+                                <div class="brand-form-group">
+
+                                    <label for="updateBrandName">
+                                        Brand Name
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="updateBrandName"
+                                            name="name"
+                                            placeholder="Enter brand name"
+                                    >
+
+                                </div>
+
+                                <div class="brand-form-group">
+
+                                    <label>
+                                        Brand Logo
+                                    </label>
+
+                                    <label
+                                            for="updateBrandLogo"
+                                            class="brand-upload"
+                                    >
+
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                        <strong>
+                                            Click to upload new logo
+                                        </strong>
+
+                                        <span>
+                                    PNG, JPG up to 2MB
+                                </span>
+
+                                        <input
+                                                type="file"
+                                                id="updateBrandLogo"
+                                                name="logo"
+                                                accept="image/png,image/jpeg,image/jpg"
+                                        >
+
+                                    </label>
+
+                                </div>
+                                <div class="brand-form-group">
+
+                                    <label>
+                                        Preview
+                                    </label>
+
+                                    <div class="brand-preview">
+
+                                        <div class="brand-preview-logo">
+
+                                            <img
+                                                    id="updateBrandLogoPreview"
+                                                    src=""
+                                                    alt=""
+                                            >
+
+                                            <i
+                                                    class="fa-solid fa-image"
+                                                    id="updateBrandDefaultLogo"
+                                            ></i>
+
+                                        </div>
+
+                                        <span id="updateBrandPreviewName">
+                                    Brand name
+                                </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="brand-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="brand-cancel-btn"
+                                    id="cancelUpdateBrand"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="brand-create-btn"
+                                    id="submitBrandBtn"
+                                    disabled
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Update Brand
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+            <div
+                    class="brand-modal-overlay"
+                    id="deleteBrandModal"
+            >
+
+                <div class="brand-modal delete-brand-modal">
+                    <div class="brand-modal-header">
+
+                        <button
+                                type="button"
+                                class="brand-modal-back"
+                                id="closeDeleteBrandModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Delete Brand</h2>
+
+                    </div>
+
+
+                    <div class="brand-modal-body">
+
+                        <h3>Find Brand</h3>
+                        <div class="brand-search-group">
+
+                            <label for="deleteBrandId">
+                                Brand ID
+                            </label>
+
+                            <div class="brand-search-wrapper">
+
+                                <input
+                                        type="number"
+                                        id="deleteBrandId"
+                                        placeholder="Enter brand ID"
+                                        min="1"
+                                >
+
+                                <button
+                                        type="button"
+                                        id="searchDeleteBrandBtn"
+                                        class="brand-search-btn"
+                                >
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    Search
+                                </button>
+
+                            </div>
+
+                            <small
+                                    id="deleteBrandSearchMessage"
+                                    class="brand-search-message"
+                            ></small>
+
+                        </div>
+                        <div
+                                id="deleteBrandInfo"
+                                class="delete-brand-info"
+                                style="display: none;"
+                        >
+
+                            <div class="delete-brand-logo">
+
+                                <img
+                                        id="deleteBrandLogo"
+                                        src=""
+                                        alt=""
+                                >
+
+                                <i
+                                        class="fa-solid fa-image"
+                                        id="deleteBrandDefaultLogo"
+                                ></i>
+
+                            </div>
+
+
+                            <div class="delete-brand-details">
+
+                        <span class="delete-brand-label">
+                            Brand
+                        </span>
+
+                                <strong id="deleteBrandName">
+                                    Brand name
+                                </strong>
+
+                                <span>
+                            ID:
+                            <b id="deleteBrandFoundId"></b>
+                        </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="brand-modal-footer">
+
+                        <button
+                                type="button"
+                                class="brand-cancel-btn"
+                                id="cancelDeleteBrand"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                                type="button"
+                                class="delete-confirm-btn"
+                                id="confirmDeleteBrand"
+                                disabled
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Delete Brand
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="page-content-header">
+
+                <div>
+                    <h2>Brands</h2>
+
+                    <p>
+                        Manage your product brands.
+                    </p>
+                </div>
+
+
+                <div class="brands-actions">
+
+                    <button
+                            class="admin-action-btn update-btn"
+                            id="updateBrandBtn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Update
+                    </button>
+
+
+                    <button
+                            class="admin-action-btn delete-btn"
+                            id="deleteBrandBtn"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+
+
+                    <button
+                            class="admin-add-btn"
+                            id="addBrandBtn"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add Brand
+                    </button>
+
+                </div>
+
+            </div>
+            <div class="admin-content-card brands-card">
+
+                <div class="brands-card-header">
+
+                    <div>
+
+                        <h3>
+                            All Brands
+                        </h3>
+
+                        <p>
+                            Manage all your product brands.
+                        </p>
+
+                    </div>
+
+
+                    <span
+                            class="brands-count"
+                            id="brandsCount"
+                    >
+                0 brands
+            </span>
+
+                </div>
+
+
+                <div
+                        class="brands-grid"
+                        id="brandsList"
+                >
+                </div>
+
+            </div>
+
+        </section>
+        <section class="admin-page" id="productsPage">
+
+            <div class="product-modal-overlay" id="productStoreModal">
+                <div class="product-modal product-store-modal">
+                    <div class="product-modal-header">
+                        <button type="button" class="product-modal-back" id="closeProductStoreModal"><i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                        <div><h2>Link to Store</h2>
+                            <p> Connect a product with a store. </p></div>
+                    </div>
+                    <form id="productStoreForm">
+                        <div class="product-modal-body">
+                            <div class="product-form-group"><label for="productStoreProductId"> <i
+                                            class="fa-solid fa-box"></i> Product ID </label>
+                                <div class="product-search-row"><input type="number" id="productStoreProductId"
+                                                                       placeholder="Enter product ID" min="1" required>
+                                    <button type="button" class="product-search-btn" id="searchProductStoreProductBtn">
+                                        <i class="fa-solid fa-magnifying-glass"></i> Search
+                                    </button>
+                                </div>
+                                <div class="specification-search-error" id="productStoreProductError"
+                                     style="display: none;"><i class="fa-solid fa-circle-exclamation"></i> <span
+                                            id="productStoreProductErrorText"> Product not found. </span></div>
+                            </div>
+                            <div class="product-found specification-found" id="productStoreProductFound"
+                                 style="display: none;">
+                                <div class="product-found-icon"><i class="fa-solid fa-box"></i></div>
+                                <div><span> Product found </span> <strong id="productStoreProductTitle"> Product
+                                        title </strong></div>
+                            </div>
+                            <div id="productStoreFields" style="display: none;">
+                                <div class="product-form-group"><label for="productStoreSelect"> <i
+                                                class="fa-solid fa-store"></i> Store </label> <select
+                                            id="productStoreSelect" required>
+                                        <option value=""> Select a store</option>
+                                    </select></div>
+                                <div class="product-store-grid">
+                                    <div class="product-form-group"><label for="productStoreStock"> <i
+                                                    class="fa-solid fa-boxes-stacked"></i> Stock </label> <input
+                                                type="number" id="productStoreStock" min="0" placeholder="25" required>
+                                    </div>
+                                    <div class="product-form-group"><label for="productStoreUrl"> <i
+                                                    class="fa-solid fa-link"></i> Product URL </label> <input type="url"
+                                                                                                              id="productStoreUrl"
+                                                                                                              placeholder="https://store.com/product"
+                                                                                                              required>
+                                    </div>
+                                    <div class="product-form-group"><label for="productStorePrice"><i class="fa-solid fa-money-bill-wave"></i></label><input
+                                                    type="number"
+                                                    id="productStorePrice"
+                                                    placeholder="699.000"
+                                                    required>
+                                            </div>
+                                </div>
+                                <div class="selected-store-preview" id="selectedStorePreview" style="display: none;">
+                                    <div class="selected-store-icon"><i class="fa-solid fa-store"></i></div>
+                                    <div><span> Selected Store </span> <strong id="selectedStoreName"> Store </strong>
+                                    </div>
+                                    <i class="fa-solid fa-circle-check selected-store-check"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-modal-footer">
+                            <button type="button" class="product-cancel-btn" id="cancelProductStore"> Cancel</button>
+                            <button type="submit" class="product-create-btn" id="linkProductStore" disabled><i
+                                        class="fa-solid fa-link"></i> Link Store
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="product-modal-overlay" id="specificationModal">
+
+                <div class="product-modal specification-modal">
+                    <div class="product-modal-header">
+
+                        <button
+                                type="button"
+                                class="product-modal-back"
+                                id="closeSpecificationModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <div>
+
+                            <h2>Add Specification</h2>
+
+                            <p>
+                                Add technical specifications to an existing product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="specificationForm">
+
+                        <div class="product-modal-body">
+                            <h3>Product</h3>
+
+
+                            <div class="product-form-group">
+
+                                <label for="specificationProductId">
+                                    Product ID
+                                </label>
+
+
+                                <div class="product-search-row">
+
+                                    <input
+                                            type="number"
+                                            id="specificationProductId"
+                                            name="productId"
+                                            placeholder="Enter product ID"
+                                            min="1"
+                                            required
+                                    >
+
+
+                                    <button
+                                            type="button"
+                                            class="product-search-btn"
+                                            id="searchSpecificationProductBtn"
+                                    >
+
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                                        Search
+
+                                    </button>
+
+                                </div>
+                                <div
+                                        class="specification-search-error"
+                                        id="specificationSearchError"
+                                >
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                    <span id="specificationSearchErrorText">
+                            Product not found.
+                        </span>
+
+                                </div>
+
+                            </div>
+                            <div
+                                    class="product-found specification-found"
+                                    id="specificationProductFound"
+                                    style="display: none;"
+                            >
+
+                                <div class="product-found-icon">
+
+                                    <i class="fa-solid fa-box"></i>
+
+                                </div>
+
+
+                                <div>
+
+                        <span>
+                            Product found
+                        </span>
+
+                                    <strong id="specificationFoundProductTitle">
+                                        Product title
+                                    </strong>
+
+                                </div>
+
+                            </div>
+                            <div
+                                    class="specification-fields"
+                                    id="specificationFields"
+                                    style="display: none;"
+                            >
+
+                                <div class="specification-section-title">
+
+                                    <div>
+
+                                        <h3>
+                                            Technical Specifications
+                                        </h3>
+
+                                        <p>
+                                            Enter the main technical characteristics
+                                            of this product.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="specification-grid">
+                                    <div class="product-form-group">
+
+                                        <label for="specDisplay">
+
+                                            <i class="fa-solid fa-display"></i>
+
+                                            Display
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specDisplay"
+                                                name="display"
+                                                placeholder="6.7 inch AMOLED"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specProcessor">
+
+                                            <i class="fa-solid fa-microchip"></i>
+
+                                            Processor
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specProcessor"
+                                                name="processor"
+                                                placeholder="Snapdragon 8 Gen 3"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specRam">
+
+                                            <i class="fa-solid fa-memory"></i>
+
+                                            RAM
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specRam"
+                                                name="ram"
+                                                placeholder="12 GB"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specStorage">
+
+                                            <i class="fa-solid fa-hard-drive"></i>
+
+                                            Storage
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specStorage"
+                                                name="storage"
+                                                placeholder="256 GB"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specCamera">
+
+                                            <i class="fa-solid fa-camera"></i>
+
+                                            Camera
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specCamera"
+                                                name="camera"
+                                                placeholder="50 MP + 12 MP"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specBattery">
+
+                                            <i class="fa-solid fa-battery-full"></i>
+
+                                            Battery
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specBattery"
+                                                name="battery"
+                                                placeholder="5000 mAh"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specWeight">
+
+                                            <i class="fa-solid fa-weight-hanging"></i>
+
+                                            Weight
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specWeight"
+                                                name="weight"
+                                                placeholder="221 g"
+                                        >
+
+                                    </div>
+                                    <div class="product-form-group">
+
+                                        <label for="specOs">
+
+                                            <i class="fa-solid fa-mobile-screen"></i>
+
+                                            Operating System
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specOs"
+                                                name="os"
+                                                placeholder="Android 15"
+                                        >
+
+                                    </div>
+
+                                    <div class="product-form-group specification-full">
+
+                                        <label for="specColor">
+
+                                            <i class="fa-solid fa-palette"></i>
+
+                                            Color
+
+                                        </label>
+
+                                        <input
+                                                type="text"
+                                                id="specColor"
+                                                name="color"
+                                                placeholder="Titanium Black"
+                                        >
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="product-cancel-btn"
+                                    id="cancelSpecification"
+                            >
+                                Cancel
+                            </button>
+
+
+                            <button
+                                    type="submit"
+                                    class="product-create-btn"
+                                    id="createSpecification"
+                                    disabled
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                                Add Specification
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+<!--            <div class="modal-overlay" id="viewSpecificationModal">-->
+
+<!--                <div class="modal">-->
+
+<!--                    <div class="modal-header">-->
+
+<!--                        <div>-->
+<!--                            <h3>Product Specifications</h3>-->
+
+<!--                            <p id="viewSpecificationProductTitle">-->
+<!--                                Product-->
+<!--                            </p>-->
+<!--                        </div>-->
+
+<!--                        <button-->
+<!--                                type="button"-->
+<!--                                class="modal-close"-->
+<!--                                id="closeViewSpecificationModal"-->
+<!--                        >-->
+<!--                            <i class="fa-solid fa-xmark"></i>-->
+<!--                        </button>-->
+
+<!--                    </div>-->
+
+
+<!--                    <div class="modal-body">-->
+
+<!--                        <div-->
+<!--                                id="viewSpecificationLoading"-->
+<!--                                class="specification-view-loading"-->
+<!--                        >-->
+<!--                            <i class="fa-solid fa-spinner fa-spin"></i>-->
+<!--                            Loading...-->
+<!--                        </div>-->
+
+
+<!--                        <div-->
+<!--                                id="viewSpecificationEmpty"-->
+<!--                                class="specification-view-empty"-->
+<!--                                style="display: none;"-->
+<!--                        >-->
+<!--                            <i class="fa-solid fa-circle-info"></i>-->
+
+<!--                            <h4>No specifications</h4>-->
+
+<!--                            <p>-->
+<!--                                This product does not have specifications yet.-->
+<!--                            </p>-->
+<!--                        </div>-->
+
+
+<!--                        <div-->
+<!--                                id="viewSpecificationContent"-->
+<!--                                class="specification-view-content"-->
+<!--                                style="display: none;"-->
+<!--                        >-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Display</span>-->
+<!--                                <strong id="viewSpecDisplay">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Processor</span>-->
+<!--                                <strong id="viewSpecProcessor">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>RAM</span>-->
+<!--                                <strong id="viewSpecRam">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Storage</span>-->
+<!--                                <strong id="viewSpecStorage">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Camera</span>-->
+<!--                                <strong id="viewSpecCamera">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Battery</span>-->
+<!--                                <strong id="viewSpecBattery">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Weight</span>-->
+<!--                                <strong id="viewSpecWeight">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>OS</span>-->
+<!--                                <strong id="viewSpecOs">—</strong>-->
+<!--                            </div>-->
+
+<!--                            <div class="specification-item">-->
+<!--                                <span>Color</span>-->
+<!--                                <strong id="viewSpecColor">—</strong>-->
+<!--                            </div>-->
+
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+
+<!--                    <div class="modal-footer">-->
+
+<!--                        <button-->
+<!--                                type="button"-->
+<!--                                class="btn btn-secondary"-->
+<!--                                id="cancelViewSpecification"-->
+<!--                        >-->
+<!--                            Close-->
+<!--                        </button>-->
+
+<!--                    </div>-->
+
+<!--                </div>-->
+
+<!--            </div>-->
+            <div class="product-modal-overlay" id="imageModal">
+
+                <div class="product-modal">
+
+                    <div class="product-modal-header">
+
+                        <button
+                                type="button"
+                                class="product-modal-back"
+                                id="closeImageModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <div>
+                            <h2>Add Product Images</h2>
+                            <p>Add images to an existing product.</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="imageForm">
+
+                        <div class="product-modal-body">
+
+                            <h3>Product Images</h3>
+
+                            <div class="product-form-group">
+
+                                <label for="imageProductId">
+                                    Product ID
+                                </label>
+
+                                <div class="product-search-row">
+
+                                    <input
+                                            type="number"
+                                            id="imageProductId"
+                                            name="productId"
+                                            placeholder="Enter product ID"
+                                            min="1"
+                                            required
+                                    >
+
+                                    <button
+                                            type="button"
+                                            class="product-search-btn"
+                                            id="searchProductBtn2"
+                                    >
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        Search
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                    class="product-found"
+                                    id="productFound"
+                                    style="display: none;"
+                            >
+
+                                <div class="product-found-icon">
+
+                                    <i class="fa-solid fa-box"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Product found</span>
+
+                                    <strong id="foundProductTitle">
+                                        Product title
+                                    </strong>
+
+                                </div>
+
+                            </div>
+                            <div
+                                    class="product-form-group"
+                                    id="imagesUploadGroup"
+                                    style="display: none;"
+                            >
+
+                                <label>
+                                    Product Images
+                                </label>
+
+                                <label
+                                        for="productImages"
+                                        class="product-upload"
+                                        id="imagesUpload"
+                                >
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <strong>
+                                        Click to upload product images
+                                    </strong>
+
+                                    <span>
+                            PNG, JPG up to 5MB • Multiple images allowed
+                        </span>
+
+                                    <input
+                                            type="file"
+                                            id="productImages"
+                                            name="images"
+                                            accept="image/png,image/jpeg,image/jpg"
+                                            multiple
+                                    >
+
+                                </label>
+
+                            </div>
+                            <div
+                                    class="product-form-group"
+                                    id="imagesPreviewGroup"
+                                    style="display: none;"
+                            >
+
+                                <label>
+                                    Preview
+                                </label>
+
+                                <div
+                                        class="product-images-preview"
+                                        id="productImagesPreview"
+                                ></div>
+
+                            </div>
+
+                        </div>
+                        <div class="product-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="product-cancel-btn"
+                                    id="cancelImage"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="product-create-btn"
+                                    id="createImages"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                Add Images
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="product-modal-overlay" id="productModal">
+                <div class="product-modal">
+                    <div class="product-modal-header">
+                        <button type="button" class="product-modal-back" id="closeProductModal"><i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                        <div><h2>Add New Product</h2>
+                            <p>Create a new product for your store.</p></div>
+                    </div>
+                    <form id="productForm">
+                        <div class="product-modal-body"><h3>Product Information</h3>
+                            <div class="product-form-group"><label for="productTitle"> Product Title </label> <input
+                                        type="text" id="productTitle" name="title" placeholder="Enter product title"
+                                        required></div>
+                            <div class="product-form-group"><label for="productDescription"> Description </label>
+                                <textarea id="productDescription" name="description"
+                                          placeholder="Enter product description" rows="5"></textarea></div>
+                            <div class="product-form-group"><label for="productPrice"> Price </label>
+                                <div class="product-price-input"><span>$</span> <input type="number" id="productPrice"
+                                                                                       name="price" placeholder="0.00"
+                                                                                       min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="product-form-row">
+                                <div class="product-form-group"><label for="productBrand"> Brand </label> <select
+                                            id="productBrand" name="brandId" required>
+                                        <option value=""> Select brand</option>
+                                    </select></div>
+                                <div class="product-form-group"><label for="productCategory"> Category </label> <select
+                                            id="productCategory" name="categoryId" required>
+                                        <option value=""> Select category</option>
+                                        </select></div>
+                            </div>
+                            <div class="product-form-group"><label> Product Image </label> <label for="productImage"
+                                                                                                  class="product-upload"
+                                                                                                  id="productUpload"> <i
+                                            class="fa-solid fa-cloud-arrow-up"></i> <strong> Click to upload product
+                                        image </strong> <span> PNG, JPG up to 5MB </span> <input type="file"
+                                                                                                 id="productImage"
+                                                                                                 name="image"
+                                                                                                 accept="image/png,image/jpeg,image/jpg">
+                                </label></div>
+                            <div class="product-form-group"><label> Preview </label>
+                                <div class="product-preview">
+                                    <div class="product-preview-image"><img id="productImagePreview" src="" alt=""> <i
+                                                class="fa-solid fa-image" id="productDefaultImage"></i></div>
+                                    <div class="product-preview-info"><strong id="productPreviewTitle"> Product
+                                            title </strong> <span id="productPreviewPrice"> $0.00 </span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-modal-footer">
+                            <button type="button" class="product-cancel-btn" id="cancelProduct"> Cancel</button>
+                            <button type="submit" class="product-create-btn" id="createProduct"><i
+                                        class="fa-solid fa-plus"></i> Create Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="product-modal-overlay" id="updateProductModal">
+                <div class="product-modal">
+                    <div class="product-modal-header">
+                        <button type="button" class="product-modal-back" id="closeUpdateProductModal"><i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                        <div><h2>Update Product</h2>
+                            <p>Update product information.</p></div>
+                    </div>
+                    <form id="updateProductForm">
+                        <div class="product-modal-body">
+                            <div class="product-search-group"><label for="updateProductId"> Product ID </label>
+                                <div class="product-search-wrapper"><input type="number" id="updateProductId"
+                                                                           placeholder="Enter product ID" min="1">
+                                    <button type="button" id="searchProductBtn" class="product-search-btn"><i
+                                                class="fa-solid fa-magnifying-glass"></i> Search
+                                    </button>
+                                </div>
+                                <small id="productSearchMessage" class="product-search-message"></small></div>
+                            <div id="updateProductFields" class="update-product-fields" style="display: none;"><h3>
+                                    Product Information</h3> <!-- Title -->
+                                <div class="product-form-group"><label for="updateProductTitle"> Product Title </label>
+                                    <input type="text" id="updateProductTitle" name="title"
+                                           placeholder="Enter product title"></div> <!-- Description -->
+                                <div class="product-form-group"><label for="updateProductDescription">
+                                        Description </label> <textarea id="updateProductDescription" name="description"
+                                                                       rows="5"
+                                                                       placeholder="Enter product description"></textarea>
+                                </div>
+                                <div class="product-form-group"><label for="updateProductPrice"> Price </label>
+                                    <div class="product-price-input"><span>$</span> <input type="number"
+                                                                                           id="updateProductPrice"
+                                                                                           name="price" min="0"
+                                                                                           step="0.01"></div>
+                                </div>
+                                <div class="product-form-row">
+                                    <div class="product-form-group"><label for="updateProductBrand"> Brand </label>
+                                        <select id="updateProductBrand" name="brandId">
+                                            <option value=""> Select brand</option>
+                                        </select></div>
+                                    <div class="product-form-group"><label for="updateProductCategory">
+                                            Category </label> <select id="updateProductCategory" name="categoryId">
+                                            <option value=""> Select category</option>
+                                        </select></div>
+                                </div>
+                                <div class="product-form-group"><label> Product Image </label> <label
+                                            for="updateProductImage" class="product-upload"> <i
+                                                class="fa-solid fa-cloud-arrow-up"></i> <strong> Click to upload new
+                                            image </strong> <span> PNG, JPG up to 5MB </span> <input type="file"
+                                                                                                     id="updateProductImage"
+                                                                                                     name="image"
+                                                                                                     accept="image/png,image/jpeg,image/jpg">
+                                    </label></div>
+                                <div class="product-form-group"><label> Product Image </label>
+                                    <div class="update-product-image-preview"><img id="updateProductImagePreview" src=""
+                                                                                   alt="Product"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-modal-footer">
+                            <button type="button" class="product-cancel-btn" id="cancelUpdateProduct"> Cancel</button>
+                            <button type="submit" class="product-update-btn" id="submitProductBtn" disabled><i
+                                        class="fa-solid fa-pen"></i> Update Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="product-modal-overlay" id="deleteProductModal">
+                <div class="product-modal delete-product-modal">
+                    <div class="product-modal-header">
+                        <button type="button" class="product-modal-back" id="closeDeleteProductModal"><i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                        <div><h2>Delete Product</h2>
+                            <p>Remove a product from your store.</p></div>
+                    </div>
+                    <div class="product-modal-body"><h3>Find Product</h3>
+                        <div class="product-search-group"><label for="deleteProductId"> Product ID </label>
+                            <div class="product-search-wrapper"><input type="number" id="deleteProductId"
+                                                                       placeholder="Enter product ID" min="1">
+                                <button type="button" id="searchDeleteProductBtn" class="product-search-btn"><i
+                                            class="fa-solid fa-magnifying-glass"></i> Search
+                                </button>
+                            </div>
+                            <small id="deleteProductSearchMessage" class="product-search-message"></small></div>
+                        <!-- Found Product -->
+                        <div id="deleteProductInfo" class="delete-product-info" style="display: none;">
+                            <div class="delete-product-image"><img id="deleteProductImage" src="" alt="Product"> <i
+                                        class="fa-solid fa-image" id="deleteProductDefaultImage"></i></div>
+                            <div class="delete-product-details"><span class="delete-product-label"> Product </span>
+                                <strong id="deleteProductName"> Product name </strong> <span> ID: <b
+                                            id="deleteProductFoundId"></b> </span> <span> Price: <b
+                                            id="deleteProductFoundPrice"> $0.00 </b> </span></div>
+                        </div>
+                    </div>
+                    <div class="product-modal-footer">
+                        <button type="button" class="product-cancel-btn" id="cancelDeleteProduct"> Cancel</button>
+                        <button type="button" class="delete-product-confirm-btn" id="confirmDeleteProduct" disabled><i
+                                    class="fa-solid fa-trash"></i> Delete Product
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content-header">
+                <div><h2>Products</h2>
+                    <p> Manage your products. </p></div>
+                <div class="products-actions">
+                    <button class="admin-action-btn update-btn" id="updateProductBtn"><i class="fa-solid fa-pen"></i>
+                        Update
+                    </button>
+                    <button class="admin-action-btn delete-btn" id="deleteProductBtn"><i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+                    <button class="admin-add-btn" id="addProductBtn"><i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                    <button class="admin-add-btn" id="addImageBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Image
+                    </button>
+                    <button class="admin-add-btn" id="addSpecificationBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Specification
+                    </button>
+
+                    <button class="admin-add-btn" id="addProductStoreBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Link to the store
+                    </button>
+
+
+                </div>
+            </div>
+            <div class="admin-content-card products-card">
+                <div class="products-card-header">
+                    <div><h3> All Products </h3>
+                        <p> Manage all your products. </p></div>
+                    <span class="products-count" id="productsCount"> 0 products </span></div>
+                <div class="products-toolbar">
+                    <div class="products-search"><i class="fa-solid fa-magnifying-glass"></i> <input type="text"
+                                                                                                     id="productsSearch"
+                                                                                                     placeholder="Search products...">
+                    </div>
+                    <select id="productsSort" class="products-sort">
+                        <option value="newest"> Newest</option>
+                        <option value="oldest"> Oldest</option>
+                        <option value="price-high"> Price: High to Low</option>
+                        <option value="price-low"> Price: Low to High</option>
+                        <option value="name"> Name A-Z</option>
+                    </select></div>
+                <div class="products-grid" id="productsList">  </div>
+                <div class="products-empty" id="productsEmpty" style="display: none;">
+                    <div class="products-empty-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <h3> No products found </h3>
+                    <p> Try changing your search or add a new product. </p></div>
+                <div class="products-pagination-wrapper"><span id="productsPaginationInfo"
+                                                               class="products-pagination-info"> Showing 0 products </span>
+                    <div id="productsPagination" class="products-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-page" id="storesPage">
+            <div class="store-modal-overlay" id="storeModal">
+
+                <div class="store-modal">
+
+                    <div class="store-modal-header">
+
+                        <button
+                                type="button"
+                                class="store-modal-back"
+                                id="closeStoreModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Add New Store</h2>
+
+                    </div>
+
+
+                    <form id="storeForm">
+
+                        <div class="store-modal-body">
+
+                            <h3>Store Information</h3>
+                            <div class="store-form-group">
+
+                                <label for="storeName">
+                                    Store Name
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="storeName"
+                                        name="name"
+                                        placeholder="Enter store name"
+                                >
+
+                            </div>
+                            <div class="store-form-group">
+
+                                <label for="storeWebsite">
+                                    Website
+                                </label>
+
+                                <input
+                                        type="url"
+                                        id="storeWebsite"
+                                        name="website"
+                                        placeholder="https://example.com"
+                                >
+
+                            </div>
+
+                            <div class="store-form-group">
+
+                                <label for="storeAddress">
+                                    Address
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="storeAddress"
+                                        name="address"
+                                        placeholder="Enter store address"
+                                >
+
+                            </div>
+                            <div class="store-form-group">
+
+                                <label for="storePhone">
+                                    Phone
+                                </label>
+
+                                <input
+                                        type="tel"
+                                        id="storePhone"
+                                        name="phone"
+                                        placeholder="+374 XX XXX XXX"
+                                >
+
+                            </div>
+                            <div class="store-form-group">
+
+                                <label>
+                                    Store Logo
+                                </label>
+
+                                <label
+                                        for="storeLogo"
+                                        class="store-upload"
+                                >
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <strong>
+                                        Click to upload logo
+                                    </strong>
+
+                                    <span>
+                                PNG, JPG up to 2MB
+                            </span>
+
+                                    <input
+                                            type="file"
+                                            id="storeLogo"
+                                            name="logo"
+                                            accept="image/png,image/jpeg,image/jpg"
+                                    >
+
+                                </label>
+
+                            </div>
+                            <div class="store-form-group">
+
+                                <label>
+                                    Preview
+                                </label>
+
+                                <div class="store-preview">
+
+                                    <div class="store-preview-logo">
+
+                                        <img
+                                                id="storeLogoPreview"
+                                                src=""
+                                                alt=""
+                                        >
+
+                                        <i
+                                                class="fa-solid fa-store"
+                                                id="storeDefaultLogo"
+                                        ></i>
+
+                                    </div>
+
+                                    <div class="store-preview-info">
+
+                                        <strong id="storePreviewName">
+                                            Store name
+                                        </strong>
+
+                                        <span id="storePreviewWebsite">
+                                    Website
+                                </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="store-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="store-cancel-btn"
+                                    id="cancelStore"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="store-create-btn"
+                                    id="createStore"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                Create Store
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div
+                    class="store-modal-overlay"
+                    id="updateStoreModal"
+            >
+
+                <div class="store-modal">
+
+                    <div class="store-modal-header">
+
+                        <button
+                                type="button"
+                                class="store-modal-back"
+                                id="closeUpdateStoreModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Update Store</h2>
+
+                    </div>
+
+
+                    <form id="updateStoreForm">
+
+                        <div class="store-modal-body">
+
+                            <h3>Find Store</h3>
+                            <div class="store-search-group">
+
+                                <label for="updateStoreId">
+                                    Store ID
+                                </label>
+
+                                <div class="store-search-wrapper">
+
+                                    <input
+                                            type="number"
+                                            id="updateStoreId"
+                                            placeholder="Enter store ID"
+                                            min="1"
+                                    >
+
+                                    <button
+                                            type="button"
+                                            id="searchStoreBtn"
+                                            class="store-search-btn"
+                                    >
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        Search
+                                    </button>
+
+                                </div>
+
+                                <small
+                                        id="storeSearchMessage"
+                                        class="store-search-message"
+                                ></small>
+
+                            </div>
+                            <div
+                                    id="updateStoreFields"
+                                    class="update-store-fields"
+                                    style="display:none;"
+                            >
+
+                                <h3>Store Information</h3>
+
+
+                                <div class="store-form-group">
+
+                                    <label for="updateStoreName">
+                                        Store Name
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="updateStoreName"
+                                            name="name"
+                                            placeholder="Enter store name"
+                                    >
+
+                                </div>
+
+
+                                <div class="store-form-group">
+
+                                    <label for="updateStoreWebsite">
+                                        Website
+                                    </label>
+
+                                    <input
+                                            type="url"
+                                            id="updateStoreWebsite"
+                                            name="website"
+                                            placeholder="https://example.com"
+                                    >
+
+                                </div>
+
+
+                                <div class="store-form-group">
+
+                                    <label for="updateStoreAddress">
+                                        Address
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="updateStoreAddress"
+                                            name="address"
+                                            placeholder="Enter store address"
+                                    >
+
+                                </div>
+
+
+                                <div class="store-form-group">
+
+                                    <label for="updateStorePhone">
+                                        Phone
+                                    </label>
+
+                                    <input
+                                            type="tel"
+                                            id="updateStorePhone"
+                                            name="phone"
+                                            placeholder="+374 XX XXX XXX"
+                                    >
+
+                                </div>
+
+
+                                <div class="store-form-group">
+
+                                    <label>
+                                        Store Logo
+                                    </label>
+
+                                    <label
+                                            for="updateStoreLogo"
+                                            class="store-upload"
+                                    >
+
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                        <strong>
+                                            Click to upload new logo
+                                        </strong>
+
+                                        <span>
+                                    PNG, JPG up to 2MB
+                                </span>
+
+                                        <input
+                                                type="file"
+                                                id="updateStoreLogo"
+                                                name="logo"
+                                                accept="image/png,image/jpeg,image/jpg"
+                                        >
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="store-form-group">
+
+                                    <label>
+                                        Preview
+                                    </label>
+
+                                    <div class="store-preview">
+
+                                        <div class="store-preview-logo">
+
+                                            <img
+                                                    id="updateStoreLogoPreview"
+                                                    src=""
+                                                    alt=""
+                                            >
+
+                                            <i
+                                                    class="fa-solid fa-store"
+                                                    id="updateStoreDefaultLogo"
+                                            ></i>
+
+                                        </div>
+
+                                        <div class="store-preview-info">
+
+                                            <strong
+                                                    id="updateStorePreviewName"
+                                            >
+                                                Store name
+                                            </strong>
+
+                                            <span
+                                                    id="updateStorePreviewWebsite"
+                                            >
+                                        Website
+                                    </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="store-modal-footer">
+
+                            <button
+                                    type="button"
+                                    class="store-cancel-btn"
+                                    id="cancelUpdateStore"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="store-create-btn"
+                                    id="submitStoreBtn"
+                                    disabled
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Update Store
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+            <div
+                    class="store-modal-overlay"
+                    id="deleteStoreModal"
+            >
+
+                <div class="store-modal delete-store-modal">
+
+                    <div class="store-modal-header">
+
+                        <button
+                                type="button"
+                                class="store-modal-back"
+                                id="closeDeleteStoreModal"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                        <h2>Delete Store</h2>
+
+                    </div>
+
+
+                    <div class="store-modal-body">
+
+                        <h3>Find Store</h3>
+
+
+                        <div class="store-search-group">
+
+                            <label for="deleteStoreId">
+                                Store ID
+                            </label>
+
+                            <div class="store-search-wrapper">
+
+                                <input
+                                        type="number"
+                                        id="deleteStoreId"
+                                        placeholder="Enter store ID"
+                                        min="1"
+                                >
+
+                                <button
+                                        type="button"
+                                        id="searchDeleteStoreBtn"
+                                        class="store-search-btn"
+                                >
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    Search
+                                </button>
+
+                            </div>
+
+                            <small
+                                    id="deleteStoreSearchMessage"
+                                    class="store-search-message"
+                            ></small>
+
+                        </div>
+                        <div
+                                id="deleteStoreInfo"
+                                class="delete-store-info"
+                                style="display:none;"
+                        >
+
+                            <div class="delete-store-logo">
+
+                                <img
+                                        id="deleteStoreLogo"
+                                        src=""
+                                        alt=""
+                                >
+
+                                <i
+                                        class="fa-solid fa-store"
+                                        id="deleteStoreDefaultLogo"
+                                ></i>
+
+                            </div>
+
+
+                            <div class="delete-store-details">
+
+                        <span>
+                            Store
+                        </span>
+
+                                <strong id="deleteStoreName">
+                                    Store name
+                                </strong>
+
+                                <span>
+                            ID:
+                            <b id="deleteStoreFoundId"></b>
+                        </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="store-modal-footer">
+
+                        <button
+                                type="button"
+                                class="store-cancel-btn"
+                                id="cancelDeleteStore"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                                type="button"
+                                class="delete-confirm-btn"
+                                id="confirmDeleteStore"
+                                disabled
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Delete Store
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="page-content-header">
+
+                <div>
+
+                    <h2>Stores</h2>
+
+                    <p>
+                        Manage your stores.
+                    </p>
+
+                </div>
+
+
+                <div class="stores-actions">
+
+                    <button
+                            class="admin-action-btn update-btn"
+                            id="updateStoreBtn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Update
+                    </button>
+
+
+                    <button
+                            class="admin-action-btn delete-btn"
+                            id="deleteStoreBtn"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+
+
+                    <button
+                            class="admin-add-btn"
+                            id="addStoreBtn"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add Store
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="admin-content-card stores-card">
+
+                <div class="stores-card-header">
+
+                    <div>
+
+                        <h3>
+                            All Stores
+                        </h3>
+
+                        <p>
+                            Manage all your stores.
+                        </p>
+
+                    </div>
+
+
+                    <span
+                            class="stores-count"
+                            id="storesCount"
+                    >
+                0 stores
+            </span>
+
+                </div>
+
+
+                <div
+                        class="stores-grid"
+                        id="storesList"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="admin-page" id="ordersPage">
+
+            <section class="orders-page">
+
+                <div class="orders-page-header">
+                    <div>
+                        <span class="orders-eyebrow">TECHHUB ADMINISTRATION</span>
+                        <h1>Orders Management</h1>
+                        <p>Manage customer orders, delivery details and payments.</p>
+                    </div>
+
+                    <button class="orders-refresh-btn" id="refreshOrders" type="button">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="orders-stats">
+
+                    <div class="orders-stat-card">
+                        <div class="orders-stat-icon purple">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <div>
+                            <span>Total Orders</span>
+                            <h2 id="totalOrders">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="orders-stat-card">
+                        <div class="orders-stat-icon orange">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <span>Pending</span>
+                            <h2 id="pendingOrders">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="orders-stat-card">
+                        <div class="orders-stat-icon blue">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+                        <div>
+                            <span>Processing</span>
+                            <h2 id="processingOrders">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="orders-stat-card">
+                        <div class="orders-stat-icon green">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <span>Completed</span>
+                            <h2 id="completedOrders">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="orders-stat-card">
+                        <div class="orders-stat-icon dark">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div>
+                            <span>Total Revenue</span>
+                            <h2 id="totalRevenue">0 AMD</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="orders-content">
+
+                    <div class="orders-toolbar">
+                        <div>
+                            <h2>All Orders</h2>
+                            <p>Review and manage every customer order.</p>
+                        </div>
+
+                        <div class="orders-toolbar-actions">
+
+                            <div class="orders-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input
+                                        type="search"
+                                        id="ordersSearch"
+                                        placeholder="Search order, name, email..."
+                                >
+                            </div>
+
+                            <select id="ordersStatusFilter" aria-label="Filter by order status">
+                                <option value="">All statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+
+                            <select id="ordersPageSize" aria-label="Orders per page">
+                                <option value="10">10 per page</option>
+                                <option value="25">25 per page</option>
+                                <option value="50">50 per page</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <div class="orders-table-wrapper">
+
+                        <table class="orders-table">
+
+                            <thead>
+                            <tr>
+                                <th>ORDER</th>
+                                <th>CUSTOMER</th>
+                                <th>CONTACT</th>
+                                <th>DELIVERY ADDRESS</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>TOTAL</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="8" class="orders-message">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Loading orders...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="orders-footer">
+            <span id="ordersPaginationInfo">
+                Showing 0 to 0 of 0 orders
+            </span>
+
+                        <div class="orders-pagination" id="ordersPagination"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="order-modal" id="orderDetailsModal" aria-hidden="true">
+
+                <div class="order-modal-overlay" data-close-order-modal></div>
+
+                <div
+                        class="order-modal-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="orderModalTitle"
+                >
+
+                    <div class="order-modal-header">
+                        <div>
+                            <span class="orders-eyebrow">ORDER INFORMATION</span>
+                            <h2 id="orderModalTitle">Order Details</h2>
+                        </div>
+
+                        <button
+                                type="button"
+                                class="order-modal-close"
+                                data-close-order-modal
+                                aria-label="Close"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div id="orderDetailsBody"></div>
+
+                    <div class="order-modal-footer">
+                        <button type="button" class="order-close-btn" data-close-order-modal>
+                            Close
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <section class="admin-page" id="usersPage">
+
+            <div class="users-page-header">
+
+                <div class="users-page-title">
+
+                    <h1>Users</h1>
+
+                    <div class="users-breadcrumb">
+                        <span>Dashboard</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <span>Users</span>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="users-stats">
+
+                <div class="user-stat-card">
+
+                    <div class="user-stat-top">
+
+                        <span>Total Users</span>
+
+                        <div class="user-stat-icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                    </div>
+
+                    <strong id="totalUsers">0</strong>
+
+                    <p>
+                        All registered users
+                    </p>
+
+                </div>
+
+
+                <div class="user-stat-card">
+
+                    <div class="user-stat-top">
+
+                        <span>Active Users</span>
+
+                        <div class="user-stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                    </div>
+
+                    <strong id="activeUsers">0</strong>
+
+                    <p class="stat-success">
+                        <i class="fa-solid fa-circle"></i>
+                        Active accounts
+                    </p>
+
+                </div>
+
+                <div class="user-stat-card">
+
+                    <div class="user-stat-top">
+
+                        <span>Banned Users</span>
+
+                        <div class="user-stat-icon red">
+                            <i class="fa-solid fa-user-slash"></i>
+                        </div>
+
+                    </div>
+
+                    <strong id="bannedUsers">0</strong>
+
+                    <p class="stat-danger">
+                        <i class="fa-solid fa-circle"></i>
+                        Banned accounts
+                    </p>
+
+                </div>
+
+
+                <div class="users-header-actions">
+
+                    <div class="users-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                                type="text"
+                                id="usersSearch"
+                                placeholder="Search users..."
+                        >
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="users-content">
+
+                <div class="user-details-modal-overlay" id="userDetailsModal">
+
+                    <div class="user-details-modal">
+                        <div class="user-details-header">
+
+                            <div>
+                <span class="user-details-subtitle">
+                    USER MANAGEMENT
+                </span>
+
+                                <h2>User Details</h2>
+                            </div>
+
+                            <button
+                                    type="button"
+                                    class="user-details-close"
+                                    id="closeUserDetailsModal"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+
+                        </div>
+                        <div
+                                class="user-details-loading"
+                                id="userDetailsLoading"
+                        >
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading user information...
+                        </div>
+
+                        <div
+                                class="user-details-content"
+                                id="userDetailsContent"
+                        >
+
+                            <div class="user-details-profile">
+
+                                <div
+                                        class="user-details-avatar"
+                                        id="userDetailsAvatar"
+                                >
+                                    <img
+                                            id="userDetailsAvatarImage"
+                                            src=""
+                                            alt="User avatar"
+                                    >
+
+                                    <div
+                                            class="user-details-initials"
+                                            id="userDetailsInitials"
+                                    >
+                                        U
+                                    </div>
+                                </div>
+
+
+                                <div class="user-details-main-info">
+
+                                    <div class="user-details-name-row">
+
+                                        <h2 id="userDetailsName">
+                                            User Name
+                                        </h2>
+
+                                        <span
+                                                class="user-status-badge"
+                                                id="userDetailsStatus"
+                                        >
+                            Active
+                        </span>
+
+                                    </div>
+
+
+                                    <p id="userDetailsEmail">
+                                        user@email.com
+                                    </p>
+
+
+                                    <div class="user-details-meta">
+
+                        <span>
+                            <i class="fa-solid fa-hashtag"></i>
+                            ID:
+                            <strong id="userDetailsId">
+                                1
+                            </strong>
+                        </span>
+
+                                        <span>
+                            <i class="fa-solid fa-user-shield"></i>
+                            <strong id="userDetailsRole">
+                                User
+                            </strong>
+                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="user-details-section">
+
+                                <div class="user-details-section-header">
+
+                                    <div>
+                                        <h3>Personal Information</h3>
+                                        <p>Basic information about this user</p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="user-details-grid">
+
+                                    <div class="user-details-card">
+
+                                        <div class="user-details-card-icon">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+
+                                        <div>
+                                            <span>Email Address</span>
+
+                                            <strong
+                                                    id="userDetailsEmailCard"
+                                            >
+                                                -
+                                            </strong>
+                                        </div>
+
+                                    </div>
+                                    <div class="user-details-card">
+
+                                        <div class="user-details-card-icon">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+
+                                        <div>
+                                            <span>Phone Number</span>
+
+                                            <strong
+                                                    id="userDetailsPhone"
+                                            >
+                                                -
+                                            </strong>
+                                        </div>
+
+                                    </div>
+                                    <div class="user-details-card">
+
+                                        <div class="user-details-card-icon">
+                                            <i class="fa-solid fa-cake-candles"></i>
+                                        </div>
+
+                                        <div>
+                                            <span>Birth Date</span>
+
+                                            <strong
+                                                    id="userDetailsBirthDate"
+                                            >
+                                                -
+                                            </strong>
+                                        </div>
+
+                                    </div>
+                                    <div class="user-details-card">
+
+                                        <div class="user-details-card-icon">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                        </div>
+
+                                        <div>
+                                            <span>Member Since</span>
+
+                                            <strong
+                                                    id="userDetailsCreatedAt"
+                                            >
+                                                -
+                                            </strong>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="user-details-section">
+
+                                <div class="user-details-section-header">
+
+                                    <div>
+                                        <h3>Account Information</h3>
+                                        <p>User account and permissions</p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="user-account-info">
+
+                                    <div class="user-account-row">
+
+                        <span>
+                            <i class="fa-solid fa-user-tag"></i>
+                            Role
+                        </span>
+
+                                        <strong
+                                                id="userDetailsAccountRole"
+                                        >
+                                            User
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="user-account-row">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Account Status
+                        </span>
+
+                                        <strong
+                                                id="userDetailsAccountStatus"
+                                        >
+                                            Active
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="user-account-row">
+
+                        <span>
+                            <i class="fa-solid fa-fingerprint"></i>
+                            User ID
+                        </span>
+
+                                        <strong
+                                                id="userDetailsAccountId"
+                                        >
+                                            -
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="user-details-actions">
+
+                                <button
+                                        type="button"
+                                        class="user-details-action ban"
+                                        id="banUserBtn"
+                                >
+                                    <i class="fa-solid fa-ban"></i>
+
+                                    <span id="banUserBtnText">
+                        Ban User
+                    </span>
+                                </button>
+
+
+                                <button
+                                        type="button"
+                                        class="user-details-action delete"
+                                        id="deleteUserBtn"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete User
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="users-toolbar">
+
+                <div class="users-tabs">
+
+                    <button
+                            class="user-tab active"
+                            data-status="all"
+                            type="button"
+                    >
+                        All Users
+
+                        <span id="allUsersCount">
+                        0
+                    </span>
+
+                    </button>
+
+
+                    <button
+                            class="user-tab"
+                            data-status="active"
+                            type="button"
+                    >
+                        Active
+
+                        <span id="activeUsersCount">
+                        0
+                    </span>
+
+                    </button>
+
+
+                    <button
+                            class="user-tab"
+                            data-status="banned"
+                            type="button"
+                    >
+                        Banned
+
+                        <span id="bannedUsersCount">
+                        0
+                    </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="users-toolbar-actions">
+                    <div class="users-table-wrapper">
+
+                        <table class="users-table">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Email</th>
+
+                                <th>Birth Date</th>
+
+                                <th>Status</th>
+
+                                <th>Account Status</th>
+
+                                <th>Role</th>
+
+                                <th>Joined</th>
+
+                                <th>Phone</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody id="usersTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="users-pagination">
+
+            <span id="usersPaginationInfo">
+                Showing 0 to 0 of 0 users
+            </span>
+
+
+                        <div
+                                class="pagination-buttons"
+                                id="usersPagination"
+                        >
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+<!--<script src="/socket.io/socket.io.js"></script>-->
+<script src="/js/admin.js"></script>
+</body>
+</html>

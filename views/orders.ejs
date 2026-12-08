@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>My Orders</title>
+
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/orders.css">
+</head>
+<body>
+
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+
+        </div>
+
+        <div class="header-actions">
+
+            <button class="header-icon">
+
+                <svg
+                        id="heart"
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                >
+                    <path
+                            d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                            stroke="#344054"
+                            stroke-width="1.7"
+                    />
+                </svg>
+
+            </button>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="admin-page" id="ordersPage">
+
+    <section class="orders-page">
+
+        <div class="orders-hero">
+            <div class="orders-hero-content">
+
+                <h1>
+                    Orders Management
+                    <span class="orders-title-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </span>
+                </h1>
+
+                <p>
+                    Track orders, manage deliveries and keep every customer
+                    experience exceptional.
+                </p>
+
+                <div class="orders-hero-meta">
+                    <span><i class="fa-solid fa-shield-halved"></i> Secure management</span>
+                    <span><i class="fa-solid fa-bolt"></i> Real-time workflow</span>
+                </div>
+            </div>
+
+            <div class="orders-hero-art" aria-hidden="true">
+                <div class="orders-orbit orbit-one"></div>
+                <div class="orders-orbit orbit-two"></div>
+                <div class="orders-hero-glow"></div>
+
+                <div class="orders-floating-card floating-card-one">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <div class="orders-hero-package">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span><i class="fa-solid fa-check"></i></span>
+                </div>
+
+                <div class="orders-floating-card floating-card-two">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <div class="orders-art-caption">
+                    <strong>Every order matters.</strong>
+                </div>
+            </div>
+
+            <button class="orders-refresh-btn" id="refreshOrders" type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh data
+            </button>
+        </div>
+
+        <div class="orders-stats">
+
+            <div class="orders-stat-card stat-total">
+                <div class="orders-stat-top">
+                    <div class="orders-stat-icon purple">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <span class="orders-stat-label">OVERVIEW</span>
+                </div>
+                <span>Total Orders</span>
+                <div class="orders-stat-bottom">
+                    <h2 id="totalOrders">0</h2>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <div class="orders-stat-decoration"></div>
+            </div>
+
+            <div class="orders-stat-card stat-pending">
+                <div class="orders-stat-top">
+                    <div class="orders-stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <span class="orders-stat-label">IN QUEUE</span>
+                </div>
+                <span>Pending</span>
+                <div class="orders-stat-bottom">
+                    <h2 id="pendingOrders">0</h2>
+                    <i class="fa-regular fa-hourglass-half"></i>
+                </div>
+                <div class="orders-stat-decoration"></div>
+            </div>
+
+            <div class="orders-stat-card stat-processing">
+                <div class="orders-stat-top">
+                    <div class="orders-stat-icon blue">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <span class="orders-stat-label">IN PROGRESS</span>
+                </div>
+                <span>Processing</span>
+                <div class="orders-stat-bottom">
+                    <h2 id="processingOrders">0</h2>
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+                <div class="orders-stat-decoration"></div>
+            </div>
+
+            <div class="orders-stat-card stat-completed">
+                <div class="orders-stat-top">
+                    <div class="orders-stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="orders-stat-label">SUCCESS</span>
+                </div>
+                <span>Completed</span>
+                <div class="orders-stat-bottom">
+                    <h2 id="completedOrders">0</h2>
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="orders-stat-decoration"></div>
+            </div>
+
+            <div class="orders-stat-card stat-revenue">
+                <div class="orders-stat-top">
+                    <div class="orders-stat-icon dark">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <span class="orders-stat-label">PERFORMANCE</span>
+                </div>
+                <span>Total Revenue</span>
+                <div class="orders-stat-bottom">
+                    <h2 id="totalRevenue">0 AMD</h2>
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="orders-stat-decoration"></div>
+            </div>
+
+        </div>
+
+        <div class="orders-content">
+
+            <div class="orders-toolbar">
+                <div class="orders-toolbar-heading">
+                    <div class="orders-section-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <h2>All Orders</h2>
+                        <p>Everything your customers have ordered, in one place.</p>
+                    </div>
+                </div>
+
+                <div class="orders-toolbar-actions">
+
+                    <div class="orders-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                                type="search"
+                                id="ordersSearch"
+                                placeholder="Search ID, name, email..."
+                        >
+                        <span class="orders-search-shortcut">⌕</span>
+                    </div>
+
+                    <select id="ordersStatusFilter" aria-label="Filter by order status">
+                        <option value="">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                    <select id="ordersPageSize" aria-label="Orders per page">
+                        <option value="10">10 per page</option>
+                        <option value="25">25 per page</option>
+                        <option value="50">50 per page</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="orders-table-wrapper">
+
+                <table class="orders-table">
+
+                    <thead>
+                    <tr>
+                        <th>ORDER</th>
+                        <th>CUSTOMER</th>
+                        <th>CONTACT</th>
+                        <th>DELIVERY ADDRESS</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>TOTAL</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                    <tr>
+                        <td colspan="8" class="orders-message">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading orders...
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="orders-footer">
+                <span id="ordersPaginationInfo">
+                    Showing 0 to 0 of 0 orders
+                </span>
+
+                <div class="orders-pagination" id="ordersPagination"></div>
+            </div>
+
+        </div>
+
+        <div class="orders-promo-grid">
+
+            <div class="orders-promo-card promo-purple">
+                <div class="orders-promo-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <span class="orders-promo-tag">FULFILLMENT</span>
+                <h3>Every order, organized.</h3>
+                <p>Keep customer purchases visible and easy to review.</p>
+                <div class="orders-promo-art">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+            </div>
+
+            <div class="orders-promo-card promo-blue">
+                <div class="orders-promo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="orders-promo-tag">RELIABILITY</span>
+                <h3>Built for confidence.</h3>
+                <p>Review customer and delivery information in one place.</p>
+                <div class="orders-promo-art">
+                    <i class="fa-solid fa-shield"></i>
+                </div>
+            </div>
+
+            <div class="orders-promo-card promo-mint">
+                <div class="orders-promo-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <span class="orders-promo-tag">CUSTOMER CARE</span>
+                <h3>Better service starts here.</h3>
+                <p>Find order information quickly when customers need help.</p>
+                <div class="orders-promo-art">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="order-modal" id="orderDetailsModal" aria-hidden="true">
+
+        <div class="order-modal-overlay" data-close-order-modal></div>
+
+        <div
+                class="order-modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="orderModalTitle"
+        >
+
+            <div class="order-modal-header">
+                <div>
+                    <span class="orders-eyebrow">ORDER INFORMATION</span>
+                    <h2 id="orderModalTitle">Order Details</h2>
+                </div>
+
+                <button
+                        type="button"
+                        class="order-modal-close"
+                        data-close-order-modal
+                        aria-label="Close"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="orderDetailsBody">
+
+                <div class="order-products-section">
+                    <h3 class="order-products-title">
+                        Products in this order
+                    </h3>
+
+                    <div id="orderProductsList" class="order-products-list"></div>
+                </div>
+
+            </div>
+
+            <div class="order-modal-footer">
+                <button type="button" class="order-close-btn" data-close-order-modal>
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<script src="/js/orders.js"></script>
+</body>
+</html>

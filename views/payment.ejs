@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width,
+        initial-scale=1.0"
+    >
+
+    <title>Payment Methods</title>
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/payment.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-container">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+
+        </a>
+
+        <div class="search">
+
+        </div>
+
+        <div class="header-actions">
+
+
+
+            <button class="header-icon">
+
+                <svg
+                        id="heart"
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                >
+                    <path
+                            d="M20.8 8.7C20.8 12.6 12 19 12 19S3.2 12.6 3.2 8.7C3.2 6.1 5.1 4 7.6 4C9.1 4 10.5 4.8 12 6.1C13.5 4.8 14.9 4 16.4 4C18.9 4 20.8 6.1 20.8 8.7Z"
+                            stroke="#344054"
+                            stroke-width="1.7"
+                    />
+                </svg>
+
+            </button>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+
+                    <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                    >
+                        <circle
+                                cx="12"
+                                cy="8"
+                                r="3.5"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                        />
+
+                        <path
+                                d="M5 20C5.7 16.7 8.1 14.8 12 14.8C15.9 14.8 18.3 16.7 19 20"
+                                stroke="#344054"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="breadcrumb">
+            <span>
+                Payment Methods
+            </span>
+
+        </div>
+
+
+        <div class="payment-layout">
+
+            <aside class="payment-sidebar">
+
+                <h1>My Cart</h1>
+            </aside>
+
+            <section class="payment-content">
+
+                <div class="payment-card">
+                    <div class="payment-header">
+
+                        <div>
+                            <h1>Payment Methods</h1>
+
+                            <p>
+                                Manage your saved cards and choose
+                                your primary payment method.
+                            </p>
+                        </div>
+
+                        <div class="payment-actions">
+                            <button
+                                    type="button"
+                                    class="add-card-btn"
+                                    id="openAddCard"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                Add Card
+                            </button>
+
+                            <button
+                                    type="button"
+                                    class="delete-card-btn"
+                                    id="deleteCard"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                                Delete Card
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-divider"></div>
+
+                    <div
+                            class="cards-grid"
+                            id="cardsContainer"
+                    >
+
+                </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div
+        class="add-card-modal"
+        id="addCardModal"
+>
+
+    <div
+            class="add-card-overlay"
+            id="closeAddCardOverlay"
+    ></div>
+
+
+    <div class="add-card-modal-content">
+
+        <div class="add-card-modal-header">
+
+            <div>
+
+                <h2>
+                    Add a card
+                </h2>
+
+                <p>
+                    Add your bank card to your account.
+                </p>
+
+            </div>
+
+
+            <button
+                    type="button"
+                    class="modal-close"
+                    id="closeAddCard"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="add-card-body">
+
+            <form
+                    class="card-form"
+                    id="addCardForm"
+            >
+
+                <div class="form-group">
+
+                    <label for="cardNumber">
+                        Card number
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-credit-card"></i>
+
+                        <input
+                                type="text"
+                                id="cardNumber"
+                                name="cardNumber"
+                                placeholder="0000 0000 0000 0000"
+                                maxlength="19"
+                                autocomplete="cc-number"
+                                required
+                        >
+
+                        <span class="card-type">
+                            VISA
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="expiryDate">
+                            Expiration date
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <input
+                                    type="text"
+                                    id="expiryDate"
+                                    name="expiryDate"
+                                    placeholder="MM / YY"
+                                    maxlength="7"
+                                    autocomplete="cc-exp"
+                                    required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cvv">
+                            CVV
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                    type="password"
+                                    id="cvv"
+                                    name="cvv"
+                                    placeholder="•••"
+                                    maxlength="3"
+                                    autocomplete="cc-csc"
+                                    required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="cardholderName">
+                        Cardholder name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                                type="text"
+                                id="cardholderName"
+                                name="cardholderName"
+                                placeholder="JOHN DOE"
+                                autocomplete="cc-name"
+                                required
+                        >
+
+                    </div>
+
+                </div>
+
+                <label class="primary-card">
+
+                    <input
+                            type="checkbox"
+                            name="isPrimary"
+                    >
+
+                    <span class="custom-checkbox">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+
+                    <span>
+                        Make this my primary card
+                    </span>
+
+                </label>
+
+                <button
+                        type="submit"
+                        class="submit-card-btn"
+                >
+
+                    Add card
+
+                </button>
+
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <span>
+                        Your card data is encrypted and protected.
+                    </span>
+
+                </div>
+
+            </form>
+
+            <div class="card-preview-wrapper">
+
+                <div class="bank-card">
+
+                    <div class="bank-card-top">
+
+                        <strong class="visa-logo">
+                            VISA
+                        </strong>
+
+                        <i class="fa-solid fa-wifi"></i>
+
+                    </div>
+
+
+                    <div
+                            class="preview-number"
+                            id="previewNumber"
+                    >
+                        0000 0000 0000 0000
+                    </div>
+
+
+                    <div class="bank-card-bottom">
+
+                        <div>
+
+                            <span>
+                                CARDHOLDER
+                            </span>
+
+                            <strong id="previewName">
+                                JOHN DOE
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                EXPIRES
+                            </span>
+
+                            <strong id="previewExpiry">
+                                12/28
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="security-box">
+
+                    <div class="security-item">
+
+                        <div class="security-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Secure protection
+                            </strong>
+
+                            <span>
+                                Your data is safe and protected
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <div class="security-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Quick activation
+                            </strong>
+
+                            <span>
+                                Your card is activated instantly
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <div class="security-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                3D Secure support
+                            </strong>
+
+                            <span>
+                                Additional payment protection
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+        class="delete-card-modal"
+        id="deleteCardModal"
+>
+
+    <div
+            class="delete-card-overlay"
+            id="closeDeleteCardOverlay"
+    ></div>
+
+
+    <div class="delete-card-modal-content">
+
+        <div class="delete-card-modal-header">
+
+            <div>
+
+                <h2>
+                    Delete card
+                </h2>
+
+                <p>
+                    Enter your card number to find the card you want to remove.
+                </p>
+
+            </div>
+
+
+            <button
+                    type="button"
+                    class="modal-close"
+                    id="closeDeleteCard"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="delete-card-body">
+
+            <div class="form-group">
+
+                <label for="deleteCardNumber">
+                    Card number
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-regular fa-credit-card"></i>
+
+                    <input
+                            type="text"
+                            id="deleteCardNumber"
+                            placeholder="0000 0000 0000 0000"
+                            maxlength="19"
+                    >
+
+                    <span
+                            class="card-type"
+                            id="deleteCardType"
+                    >
+                        VISA
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                    class="delete-card-error"
+                    id="deleteCardError"
+            >
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span>
+                    Card not found
+                </span>
+
+            </div>
+
+            <div
+                    class="delete-card-result"
+                    id="deleteCardResult"
+            >
+
+                <div
+                        class="saved-card"
+                        id="deletePreviewCard"
+                >
+
+                    <div class="saved-card-top">
+
+                        <strong id="deletePreviewType">
+                            VISA
+                        </strong>
+
+                        <i class="fa-solid fa-wifi"></i>
+
+                    </div>
+
+
+                    <div
+                            class="saved-card-number"
+                            id="deletePreviewNumber"
+                    >
+                        •••• •••• •••• 0000
+                    </div>
+
+
+                    <div class="saved-card-bottom">
+
+                        <div>
+
+                            <span>
+                                CARDHOLDER
+                            </span>
+
+                            <strong id="deletePreviewName">
+                                JOHN DOE
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                EXPIRES
+                            </span>
+
+                            <strong id="deletePreviewExpiry">
+                                12/28
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                        type="button"
+                        class="confirm-delete-card-btn"
+                        id="confirmDeleteCard"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete Card
+
+                </button>
+
+            </div>
+
+            <button
+                    type="button"
+                    class="find-card-btn"
+                    id="findCard"
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Find Card
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/js/payment-methods.js"></script>
+
+</body>
+</html>

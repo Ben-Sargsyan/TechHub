@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechHub — Checkout</title>
+
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="/stylesheets/checkout.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-container">
+        <a href="/" class="logo">
+            <div class="logo-icon">
+                <img
+                        class="logo_icon"
+                        src="/image/logo.png"
+                        alt="TechHub"
+                >
+            </div>
+        </a>
+
+        <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                    type="text"
+                    placeholder="Search for products, brands, stores..."
+            >
+        </div>
+
+        <div class="header-actions">
+
+            <a href="/favorites/list">
+                <button class="header-icon">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </a>
+
+            <a href="/users/profile">
+                <button class="header-icon">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="checkout-page">
+
+    <div class="container">
+        <a href="/carts" class="back-cart">
+            <span>←</span>
+            Back to Cart
+        </a>
+
+        <div class="page-heading">
+
+            <h1>Checkout</h1>
+
+            <p>
+                Complete your order in a few simple steps.
+            </p>
+
+        </div>
+
+        <div class="checkout-progress">
+
+            <div class="progress-step active" id="progressShipping">
+
+                <div class="progress-circle">
+                    1
+                </div>
+
+                <span>Shipping</span>
+
+            </div>
+
+
+            <div class="progress-line"></div>
+
+
+            <div class="progress-step" id="progressPayment">
+
+                <div class="progress-circle">
+                    2
+                </div>
+
+                <span>Payment</span>
+
+            </div>
+
+
+            <div class="progress-line"></div>
+
+
+            <div class="progress-step" id="progressConfirmation">
+
+                <div class="progress-circle">
+                    3
+                </div>
+
+                <span>Confirmation</span>
+
+            </div>
+
+        </div>
+
+        <div class="checkout-layout">
+
+            <section class="checkout-content">
+
+                <div
+                        class="checkout-step active"
+                        id="shippingStep"
+                >
+
+                    <div class="checkout-card">
+
+                        <div class="step-title">
+
+                            <div class="step-title-icon">
+                                <i class="fa-solid fa-truck"></i>
+                            </div>
+
+                            <div>
+                                <h2>Shipping Information</h2>
+
+                                <p>
+                                    Enter your delivery details
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="fullName">
+                                    Full Name
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="fullName"
+                                        placeholder="John Doe"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                        type="tel"
+                                        id="phone"
+                                        placeholder="+374 77 123 456"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="email">
+                                    Email Address
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="john@example.com"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="address">
+                                    Address
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="address"
+                                        placeholder="123 Baghramyan St."
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="city">
+                                    City
+                                    <span>*</span>
+                                </label>
+
+                                <select id="city">
+
+                                    <option value="">
+                                        Select city
+                                    </option>
+
+                                    <option value="Yerevan">
+                                        Yerevan
+                                    </option>
+
+                                    <option value="Gyumri">
+                                        Gyumri
+                                    </option>
+
+                                    <option value="Vanadzor">
+                                        Vanadzor
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="postalCode">
+                                    Postal Code
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="postalCode"
+                                        placeholder="0010"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="step-actions">
+
+                            <button
+                                    type="button"
+                                    class="primary-button"
+                                    id="continuePayment"
+                            >
+                                Continue to Payment
+
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div
+                        class="checkout-step"
+                        id="paymentStep"
+                >
+
+                    <div class="checkout-card">
+
+                        <div class="step-title">
+
+                            <div class="step-title-icon">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Payment Method</h2>
+
+                                <p>
+                                    Choose your preferred payment method
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                                class="payment-methods-list"
+                                id="paymentMethodsList"
+                        >
+                        </div>
+
+                        <div
+                                class="card-details"
+                                id="cardDetails"
+                        >
+
+                            <h3>Card Details</h3>
+
+
+                            <div class="form-group">
+
+                                <label for="cardholderNumber">
+                                    Card Number
+                                    <span>*</span>
+                                </label>
+
+                                <div class="input-icon">
+
+                                    <input
+                                            type="text"
+                                            id="cardholderNumber"
+                                            placeholder="1234 5678 9012 3456"
+                                            maxlength="19"
+                                    >
+
+                                    <i class="fa-regular fa-credit-card"></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="card-row">
+
+                                <div class="form-group">
+
+                                    <label for="expiryDate">
+                                        Expiration Date
+                                        <span>*</span>
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="expiryDate"
+                                            placeholder="MM / YY"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="cvv">
+                                        CVV
+                                        <span>*</span>
+                                    </label>
+
+                                    <div class="input-icon">
+
+                                        <input
+                                                type="password"
+                                                id="cvv"
+                                                placeholder="123"
+                                                maxlength="4"
+                                        >
+
+                                        <i class="fa-solid fa-circle-info"></i>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="step-actions payment-actions">
+
+                            <button
+                                    type="button"
+                                    class="back-button"
+                                    id="backShipping"
+                            >
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Back
+                            </button>
+
+
+                            <button
+                                    type="button"
+                                    class="primary-button"
+                                    id="placeOrder"
+                            >
+                                Place Order
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div
+                        class="checkout-step"
+                        id="confirmationStep"
+                >
+
+                    <div class="checkout-card confirmation-card">
+
+                        <div class="success-icon">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+
+                        <h2>
+                            Order Placed Successfully!
+                        </h2>
+
+
+                        <p class="confirmation-text">
+
+                            Thank you for your order.
+                            We've received your payment and
+                            will start processing your items soon.
+
+                        </p>
+
+
+                        <div class="order-info">
+
+                            <div>
+
+                                <span>
+                                    Order Number
+                                </span>
+
+                                <strong id="orderNumber">
+                                    #TH1025
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Order Date
+                                </span>
+
+                                <strong id="orderDate">
+                                    Sep 30, 2026
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="confirmation-buttons">
+
+                            <button
+                                    id="ordersBtn"
+                                    class="primary-button confirmation-button"
+                            >
+                                View Orders
+                            </button>
+
+
+                            <a
+                                    href="/"
+                                    class="secondary-button"
+                            >
+                                Continue Shopping
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <aside class="checkout-summary">
+
+                <div class="summary-card">
+
+                    <div class="summary-heading">
+
+                        <h2>
+                            Order Summary
+                        </h2>
+
+                        <span id="summaryCount">
+                        </span>
+
+                    </div>
+
+                    <div
+                            class="checkout-products"
+                            id="checkoutProducts"
+                    >
+                    </div>
+
+                    <div class="summary-totals">
+
+                        <div class="summary-line">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <strong id="checkoutSubtotal">
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-line">
+
+                            <span>
+                                Delivery
+
+                                <span class="info-icon">
+                                    i
+                                </span>
+
+                            </span>
+
+                            <strong id="checkoutDelivery">
+                                AMD 0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-line discount">
+
+                            <span>
+                                Discount
+                            </span>
+
+                            <strong id="checkoutDiscount">
+                                - AMD 50,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-total">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong id="checkoutTotal">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="secure-box">
+
+                        <div class="shield">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Secure Checkout
+                            </strong>
+
+                            <p>
+                                Your information is safe and secure
+                                with TechHub.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="/js/checkout.js"></script>
+
+</body>
+</html>
