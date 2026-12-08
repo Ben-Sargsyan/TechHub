@@ -25,7 +25,6 @@ Users.init({
     email: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true,
     },
 
     password: {
@@ -34,6 +33,24 @@ Users.init({
       set(value) {
         this.setDataValue('password', Users.hashPassword(value));
       }
+    },
+
+    birthDate: {
+      type: DataTypes.DATEONLY,
+      allowNull: false,
+    },
+
+    phoneNumber: {
+      type: DataTypes.STRING,
+    },
+
+    googleId: {
+      type: DataTypes.STRING,
+    },
+
+    accountStatus: {
+        type: DataTypes.STRING,
+        defaultValue: 'active',
     },
 
     avatar: {
@@ -46,6 +63,10 @@ Users.init({
     },
 
     activationToken: {
+      type: DataTypes.STRING,
+    },
+
+    resetToken: {
       type: DataTypes.STRING,
     },
 
