@@ -29,6 +29,11 @@ ProductStores.init({
     url: {
       type: DataTypes.STRING,
     },
+
+    productPrice: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false,
+    },
   }, {
     sequelize: db,
     modelName: 'productStores',
