@@ -21,9 +21,7 @@ Products.init({
 
     slug: {
       type: DataTypes.STRING,
-      set(value) {
-        this.setDataValue('title', Products.lower(value));
-      },
+      allowNull: false,
     },
 
     description: {
@@ -32,6 +30,11 @@ Products.init({
 
     image: {
       type: DataTypes.STRING,
+    },
+
+    price: {
+      type: DataTypes.DECIMAL(10, 2),
+      allowNull: false,
     },
 
     brandId: {
@@ -48,6 +51,18 @@ Products.init({
     modelName: 'products',
     tableName: 'products',
     timestamps: true,
+
+
+    hooks: {
+      beforeValidate: (product) => {
+        if (product.title) {
+          product.slug = product.title
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, '-');
+        }
+      }
+    }
   },
 );
 
