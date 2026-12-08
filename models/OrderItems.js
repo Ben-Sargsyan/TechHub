@@ -1,7 +1,5 @@
 import {DataTypes, Model} from 'sequelize';
 import db from '../clients/db.sequelize.js';
-import sequelize from "../clients/db.sequelize.js";
-
 class OrderItems extends Model {
 
 }
@@ -21,10 +19,6 @@ OrderItems.init({
     productId: {
       type: DataTypes.BIGINT,
       allowNull: false,
-    },
-
-    price: {
-      type: DataTypes.STRING,
     },
 
     count: {
