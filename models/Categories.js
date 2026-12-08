@@ -2,9 +2,6 @@ import {DataTypes, Model} from 'sequelize';
 import db from '../clients/db.sequelize.js';
 
 class Categories extends Model {
-  static lower(value) {
-    return value.toLowerCase();
-  }
 }
 
 Categories.init({
@@ -21,9 +18,7 @@ Categories.init({
 
     slug: {
       type: DataTypes.STRING,
-      set(value) {
-        this.setDataValue('name', Categories.lower(value))
-      }
+      allowNull: false,
     },
 
     icon: {
@@ -34,6 +29,17 @@ Categories.init({
     modelName: 'categories',
     tableName: 'categories',
     timestamps: true,
+
+  hooks: {
+      beforeValidate: (category) => {
+        if (category.name) {
+          category.slug = category.name
+            .trim()
+          .toLowerCase()
+            .replace(/\s+/g, '-');
+        }
+      }
+  }
   },
 );
 
