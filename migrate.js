@@ -12,34 +12,41 @@ import Carts from './models/Carts.js';
 import CartItems from './models/CartItems.js';
 import Orders from './models/Orders.js';
 import OrderItems from './models/OrderItems.js';
-import Reviews from './models/Reviews.js';
+import PaymentMethods from './models/PaymentMethods.js';
+import ChatConversations from './models/ChatConversations.js';
+import ChatMessages from './models/ChatMessages.js';
+import Notifications from './models/Notifications.js';
 
 ;(async () => {
-  console.log('Running Migration');
+    console.log('Running Migration');
 
-  const models = [Users,
-    Categories,
-    Brands,
-    Products,
-    ProductImages,
-    ProductStores,
-    Stores,
-    Specifications,
-    Comparison,
-    Favorites,
-    Carts,
-    CartItems,
-    Orders,
-    OrderItems,
-    Reviews,
-  ];
+    const models = [
+        Users,
+        ChatConversations,
+        ChatMessages,
+        Notifications,
+        Categories,
+        Brands,
+        Products,
+        Stores,
+        ProductImages,
+        ProductStores,
+        Specifications,
+        Comparison,
+        Favorites,
+        Carts,
+        CartItems,
+        Orders,
+        OrderItems,
+        PaymentMethods,
+    ];
 
-  for (const model of models) {
-    try {
-      console.log('model -> ', model);
-      await model.sync({alter: true});
-    } catch (e) {
-      console.error(e);
+    for (const model of models) {
+        try {
+            console.log('model -> ', model);
+            await model.sync({alter: true});
+        } catch (e) {
+            console.error(e);
+        }
     }
-  }
 })();
