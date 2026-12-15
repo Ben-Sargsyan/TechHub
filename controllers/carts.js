@@ -1,6 +1,6 @@
 import HttpErrors from 'http-errors';
-import Carts from '../models/carts.js';
-import Users from '../models/users.js';
+import Carts from '../models/Carts.js';
+import Users from '../models/Users.js';
 
 export default {
     async create(req, res, next) {

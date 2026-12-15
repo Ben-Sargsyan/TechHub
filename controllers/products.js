@@ -336,5 +336,60 @@ export default {
       } catch (e) {
           next(e);
       }
+    },
+
+    async searchProducts(req, res, next) {
+        try {
+            const { q, categoryId } = req.query;
+
+            if (!q?.trim()) {
+                return res.status(200).json({ products: [] });
+            }
+
+            const search = `%${q.trim()}%`;
+
+            const brands = await Brands.findAll({
+                where: {
+                    name: {
+                        [Op.like]: search
+                    }
+                },
+                attributes: ['id']
+            });
+
+            const brandIds = brands.map(brand => brand.id);
+
+            const where = {
+                [Op.and]: [
+                    {
+                        [Op.or]: [
+                            { title: { [Op.like]: search } },
+                            { description: { [Op.like]: search } },
+                            ...(brandIds.length
+                                ? [{ brandId: { [Op.in]: brandIds } }]
+                                : [])
+                        ]
+                    }
+                ]
+            };
+
+            if (categoryId) {
+                where[Op.and].push({
+                    categoryId
+                });
+            }
+
+            const products = await Products.findAll({
+                where,
+                limit: 20,
+                order: [['createdAt', 'DESC']]
+            });
+
+            res.status(200).json({ products });
+
+        } catch (e) {
+            console.error('SEARCH ERROR:', e);
+            next(e);
+        }
     }
 }

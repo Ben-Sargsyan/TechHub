@@ -105,7 +105,6 @@ export default {
                     email,
                 },
             });
-
             if (!user || user.password !== Users.hashPassword(password)) {
                 throw new HttpErrors(422, {
                     errors: {

@@ -12,6 +12,11 @@ router.get(
   controller.getAll,
 );
 
+router.get(
+  '/search',
+  controller.searchProducts,
+);
+
 router.get('/product/:id', (req, res) => {
     res.render('product');
 });

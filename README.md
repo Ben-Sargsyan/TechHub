@@ -96,6 +96,10 @@ TechHub/
 ├── middleware/
 │
 ├── services/
+│   └── email.js
+│
+├── sockets/
+│   └── chat.socket.js
 │
 ├── public/
 │   ├── image/
@@ -129,7 +133,7 @@ git clone https://github.com/Ben-Sargsyan/TechHub.git
 ### 2. Navigate to the project directory
 
 ```bash
-cd TechHub
+cd avartakan
 ```
 
 ### 3. Install dependencies
@@ -143,15 +147,27 @@ npm install
 Create a `.env` file in the root directory:
 
 ```env
-PORT=3000
+PORT=
+PASSWORD_SECRET=
+NODE_ENV=
+COOKIE_MAX_AGE=
+COOKIE_SECRET=
+SESSION_SECRET=
+GOOGLE_ID=
+GOOGLE_SECRET=
+GOOGLE_REDIRECT_URI=
 
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=techhub
+MY_SQL_HOST=
+MY_SQL_PORT=
+MY_SQL_USER=
+MY_SQL_PASSWORD=
+MY_SQL_DATABASE=
+BACKEND_HOST=
 
-SESSION_SECRET=your_session_secret
-PASSWORD_SECRET=your_password_secret
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_USER=
+EMAIL_PASSWORD=
 ```
 
 Configure the variables according to your local environment.
@@ -159,7 +175,7 @@ Configure the variables according to your local environment.
 ### 5. Start the application
 
 ```bash
-npm start
+npm run dev
 ```
 
 If no start script is configured, you can run:
@@ -171,7 +187,7 @@ node app.js
 ### 6. Open the application
 
 ```text
-http://localhost:3000
+http://localhost:3008
 ```
 
 ---

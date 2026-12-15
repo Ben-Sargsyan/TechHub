@@ -952,3 +952,39 @@ sortProducts.addEventListener('change', async () => {
 
     await renderProductsPage();
 });
+
+const searchInput = document.querySelector('#searchInput');
+const searchBtn = document.querySelector('#searchBtn');
+
+async function searchProducts() {
+    const query = searchInput.value.trim();
+
+    if (!query) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/products/search?q=${encodeURIComponent(query)}&categoryId=${categoryId}`
+        );
+
+        if (!response.ok) {
+            throw new Error('Search request failed');
+        }
+
+        const { products } = await response.json();
+
+        await renderProducts(products);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+searchBtn.addEventListener('click', searchProducts);
+
+searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        searchProducts();
+    }
+});
