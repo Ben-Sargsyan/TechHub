@@ -235,6 +235,17 @@ The main goal of TechHub is to simplify electronics shopping by providing a cent
 
 ---
 
+---
+
+Команда	Что демонстрирует
+docker compose up -d --build	Сборка и запуск
+docker compose ps	Состояние контейнеров
+docker compose logs -f	Логирование
+docker compose restart techhub	Перезапуск
+docker compose down	Остановка
+docker volume ls	Постоянное хранение данных
+docker images	Созданные Docker-образы
+
 ## 👨‍💻 Author
 
 **Ben Sargsyan**
