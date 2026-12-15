@@ -17,6 +17,18 @@ services:
 
     init: true
 
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
     volumes:
       - techhub_uploads:/app/public/media
       - ./certs/ca.pem:/app/certs/ca.pem:ro
