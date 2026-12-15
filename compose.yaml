@@ -1,0 +1,25 @@
+
+services:
+  techhub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: techhub
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "3000:3000"
+
+    init: true
+
+    volumes:
+      - techhub_uploads:/app/public/media
+      - ./certs/ca.pem:/app/certs/ca.pem:ro
+
+volumes:
+  techhub_uploads:
