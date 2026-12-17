@@ -7,6 +7,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import {fileURLToPath} from 'url';
 import path from 'path';
+import redis from './services/cacheServices.js';
 
 import './migrate.js';
 import './models/index.js';
@@ -77,6 +78,12 @@ io.on('connection', (socket) => {
 
 setupChatSocket(io);
 
-server.listen(PORT, () => {
-    console.log('Server started on port', PORT);
-});
+async function startServer() {
+    await redis.connectRedis();
+
+    server.listen(PORT, () => {
+        console.log('Server started on port', PORT);
+    });
+}
+
+startServer();
