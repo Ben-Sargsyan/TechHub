@@ -12,6 +12,9 @@ services:
     env_file:
       - .env
 
+    environment:
+      REDIS_URL: redis://redis:6379
+
     ports:
       - "3000:3000"
 
@@ -32,6 +35,31 @@ services:
     volumes:
       - techhub_uploads:/app/public/media
       - ./certs/ca.pem:/app/certs/ca.pem:ro
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+
+    container_name: techhub-redis
+
+    restart: unless-stopped
+
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   techhub_uploads:
