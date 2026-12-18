@@ -5,6 +5,7 @@ import Brands from '../models/Brands.js';
 import path from 'path';
 import fs from 'fs/promises';
 import {Op} from 'sequelize';
+import cacheServices from '../services/cacheServices.js';
 
 export async function getBrandAndCategory(brand, category) {
   try {
@@ -91,6 +92,8 @@ export default {
         price,
       });
 
+      await cacheServices.deleteCacheByPattern('products:*');
+
       res.status(200).json({
         message: 'Product created successfully.',
         product,
@@ -107,21 +110,37 @@ export default {
 
       const offset = (page - 1) * limit;
 
+      const cacheKey = `products:all:page${page}:limit${limit}`;
+
+      const cachedProducts = await cacheServices.getCache(cacheKey);
+
+      if (cachedProducts) {
+          console.log('Products cache hit');
+
+          return res.status(200).json(cachedProducts);
+      }
+
+      console.log('Products cache miss');
+
       const {count, rows} = await Products.findAndCountAll({
         limit,
         offset,
         order: [['id', 'DESC']],
       });
 
-      res.status(200).json({
-        products: rows,
-        pagination: {
-          total: count,
-          page,
-          limit,
-          totalPages: Math.ceil(count / limit),
-        },
-      });
+      const responseData = {
+          products: rows,
+          pagination: {
+              total: count,
+              page,
+              limit,
+              totalPages: Math.ceil(count / limit),
+          },
+      }
+
+        await cacheServices.setCache(cacheKey, responseData, 60);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -130,6 +149,18 @@ export default {
   async getById(req, res, next) {
     try {
       const {id} = req.params;
+
+      const cacheKey = `products:id:${id}`;
+
+      const cachedProducts = await cacheServices.getCache(cacheKey);
+
+      if (cachedProducts) {
+          console.log('Products cache hit');
+
+          return res.status(200).json(cachedProducts);
+      }
+
+        console.log('Products cache miss');
 
       const product = await Products.findByPk(id);
 
@@ -140,6 +171,8 @@ export default {
           },
         });
       }
+
+      await cacheServices.setCache(cacheKey, product, 60);
 
       res.status(200).json({
         product,
@@ -188,6 +221,8 @@ export default {
 
       await product.update(updateData);
 
+      await cacheServices.deleteCacheByPattern('products:*');
+
       res.status(200).json({
         message: 'Product updated successfully.',
         product,
@@ -222,6 +257,8 @@ export default {
       }
 
       await product.destroy();
+
+      await cacheServices.deleteCacheByPattern('products:*');
 
       res.status(200).json({
         message: 'Product deleted successfully.',
@@ -286,6 +323,18 @@ export default {
 
           const offset = (page - 1) * limit;
 
+          const cacheKey = `products:category:${categoryId}:page:${page}:limit:${limit}`;
+
+          const cachedProducts = await cacheServices.getCache(cacheKey);
+
+          if (cachedProducts) {
+              console.log('Products category cache hit');
+
+              return res.status(200).json(cachedProducts);
+          }
+
+          console.log('Products category cache miss');
+
           const {rows, count} = await Products.findAndCountAll({
               where: {
                   categoryId,
@@ -295,7 +344,7 @@ export default {
               order: [['id', 'DESC']],
           });
 
-          res.status(200).json({
+          const responseData = {
               categoryName: category.name,
               rows,
               pagination: {
@@ -304,7 +353,11 @@ export default {
                   limit,
                   totalPages: Math.ceil(count / limit),
               }
-          });
+          };
+
+          await cacheServices.setCache(cacheKey, responseData, 60);
+
+          res.status(200).json(responseData);
       } catch (e) {
           next(e);
       }
@@ -324,11 +377,25 @@ export default {
               });
           }
 
+          const cacheKey = `products:brand:${brandId}`;
+
+          const cachedProducts = await cacheServices.getCache(cacheKey);
+
+          if (cachedProducts) {
+              console.log('Products brand cache hit');
+
+              return res.status(200).json(cachedProducts);
+          }
+
+          console.log('Products brand cache miss');
+
           const products = await Products.findAll({
               where: {
                   brandId,
               },
           });
+
+          await cacheServices.setCache(cacheKey, products, 60);
 
           res.status(200).json({
               products,
