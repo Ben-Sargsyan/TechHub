@@ -1,6 +1,7 @@
 import HttpErrors from 'http-errors';
 import Specifications from '../models/Specifications.js';
 import Products from '../models/Products.js';
+import cacheServices from '../services/cacheServices.js';
 
 export default {
     async create(req, res, next) {
@@ -30,6 +31,8 @@ export default {
                 color,
             });
 
+            await cacheServices.deleteCacheByPattern('specifications:*');
+
             res.status(200).json({
                 message: 'Successfully created specification',
                 specification,
@@ -42,6 +45,18 @@ export default {
     async getSpecifications(req, res, next) {
         try {
             const {id: productId} = req.params;
+
+            const cacheKey = `specifications:productId:${productId}`;
+
+            const cachedSpecifications = await cacheServices.getCache(cacheKey);
+
+            if (cachedSpecifications) {
+                console.log('Specifications cache hit');
+
+                return res.status(200).json(cachedSpecifications);
+            }
+
+            console.log('Specifications cache miss');
 
             const product = await Products.findByPk(productId);
 
@@ -59,11 +74,14 @@ export default {
                 }
             });
 
+            const responseData = { specifications };
+
+            await cacheServices.setCache(cacheKey, responseData, 86400);
+
             res.status(200).json({
                 message: 'Successfully',
-                specifications,
+                responseData,
             });
-
         } catch (e) {
             next(e);
         }
@@ -73,15 +91,29 @@ export default {
         try {
             const {storage} = req.body;
 
+            const cacheKey = `specifications:storage:${storage}`;
+
+            const cachedSpecifications = await cacheServices.getCache(cacheKey);
+
+            if (cachedSpecifications) {
+                console.log('Specifications cache hit');
+
+                return res.status(200).json(cachedSpecifications);
+            }
+
+            console.log('Specifications cache miss');
+
             const products = await Specifications.findAll({
                 where: {
                     storage,
                 },
             });
 
-            res.status(200).json({
-                products,
-            });
+            const responseData = { products };
+
+            await cacheServices.setCache(cacheKey, responseData, 86400);
+
+            res.status(200).json(responseData);
         } catch (e) {
             next(e);
         }
@@ -91,15 +123,29 @@ export default {
         try {
             const {ram} = req.body;
 
+            const cacheKey = `specifications:ram:${ram}`;
+
+            const cachedSpecifications = await cacheServices.getCache(cacheKey);
+
+            if (cachedSpecifications) {
+                console.log('Specifications cache hit');
+
+                return res.status(200).json(cachedSpecifications);
+            }
+
+            console.log('Specifications cache miss');
+
             const products = await Specifications.findAll({
                 where: {
                     ram,
                 },
             });
 
-            res.status(200).json({
-                products,
-            });
+            const responseData = { products };
+
+            await cacheServices.setCache(cacheKey, responseData, 86400);
+
+            res.status(200).json(responseData);
         } catch (e) {
             next(e);
         }
