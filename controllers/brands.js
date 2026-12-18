@@ -2,6 +2,7 @@ import HttpErrors from 'http-errors';
 import Brands from '../models/Brands.js';
 import path from 'path';
 import fs from 'fs/promises';
+import cacheServices from "../services/cacheServices.js";
 
 export default {
   async create(req, res, next) {
@@ -28,6 +29,8 @@ export default {
         name,
         logo: req.file.filename,
       });
+
+      await cacheServices.deleteCacheByPattern('brands:*');
 
       res.status(200).json({
         message: 'Brand created successfully.',
@@ -63,6 +66,8 @@ export default {
 
       await brand.update(updateData);
 
+      await cacheServices.deleteCacheByPattern('brands:*');
+
       res.status(200).json({
         message: 'Brand updated successfully.',
         brand,
@@ -79,21 +84,37 @@ export default {
 
       const offset = (page - 1) * limit;
 
+      const cacheKey = `brands:all:page:${page}:limit:${limit}`;
+
+      const cachedBrands = await cacheServices.getCache(cacheKey);
+
+      if (cachedBrands) {
+          console.log('Brands cache hit');
+
+          return res.status(200).json(cachedBrands);
+      }
+
+      console.log('Brands cache miss');
+
       const {count, rows} = await Brands.findAndCountAll({
         limit,
         offset,
         order: [['id', 'DESC']],
       });
 
-      res.status(200).json({
-        brands: rows,
-        pagination: {
-          total: count,
-          page,
-          limit,
-          totalPages: Math.ceil(count / limit),
-        },
-      });
+      const responseData = {
+          brands: rows,
+          pagination: {
+              total: count,
+              page,
+              limit,
+              totalPages: Math.ceil(count / limit),
+          },
+      };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -102,6 +123,18 @@ export default {
   async getById(req, res, next) {
     try {
       const {id} = req.params;
+
+      const cacheKey = `brands:id:${id}`;
+
+      const cachedBrands = await cacheServices.getCache(cacheKey);
+
+      if (cachedBrands) {
+          console.log('Brands cache hit');
+
+          return res.status(200).json(cachedBrands);
+      }
+
+      console.log('Brands cache miss');
 
       const brand = await Brands.findByPk(id);
 
@@ -113,9 +146,11 @@ export default {
         });
       }
 
-      res.status(200).json({
-        brand,
-      });
+      const responseData = { brand };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -148,6 +183,8 @@ export default {
       }
 
       await brand.destroy();
+
+      await cacheServices.deleteCacheByPattern('brands:*');
 
       res.status(200).json({
         message: 'Brand deleted successfully.',
