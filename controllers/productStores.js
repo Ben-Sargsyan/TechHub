@@ -2,6 +2,7 @@ import HttpErrors from 'http-errors';
 import ProductStores from '../models/ProductStores.js';
 import Products from '../models/Products.js';
 import Stores from '../models/Stores.js';
+import cacheServices from '../services/cacheServices.js';
 
 export default {
     async create(req, res, next) {
@@ -44,6 +45,8 @@ export default {
                 productPrice,
             });
 
+            await cacheServices.deleteCacheByPattern('productStores:*');
+
             res.status(200).json({
                 message: 'The product is successfully linked to the store',
                 productStore,
@@ -56,6 +59,18 @@ export default {
     async get(req, res, next) {
         try {
             const {productId} = req.params;
+
+            const cacheKey = `productStores:productId:${productId}`;
+
+            const cachedProductStores = await cacheServices.getCache(cacheKey);
+
+            if (cachedProductStores) {
+                console.log('Product Stores cache hit');
+
+                return res.status(200).json(cachedProductStores);
+            }
+
+            console.log('Product Stores cache miss');
 
             const product = await Products.findByPk(productId);
 
@@ -73,9 +88,11 @@ export default {
                 },
             });
 
-            res.status(200).json({
-                productStores,
-            });
+            const responseData = { productStores };
+
+            await cacheServices.setCache(cacheKey, responseData, 300);
+
+            res.status(200).json(responseData);
         } catch (e) {
             next(e);
         }
@@ -84,6 +101,18 @@ export default {
     async getByFilter(req, res, next) {
         try {
             const {storeId} = req.body;
+
+            const cacheKey = `productStores:storeId:${storeId}`;
+
+            const cachedProductStores = await cacheServices.getCache(cacheKey);
+
+            if (cachedProductStores) {
+                console.log('Product Stores cache hit');
+
+                return res.status(200).json(cachedProductStores);
+            }
+
+            console.log('Product Stores cache miss');
 
             const store = await Stores.findByPk(storeId);
 
@@ -101,9 +130,11 @@ export default {
                 }
             });
 
-            res.status(200).json({
-                products,
-            });
+            const responseData = { products };
+
+            await cacheServices.setCache(cacheKey, responseData, 300);
+
+            res.status(200).json(responseData);
         } catch (e) {
             next(e);
         }
