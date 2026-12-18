@@ -8,6 +8,12 @@ import isAdmin from '../middlewares/isAdmin.js';
 
 const router = new Router();
 
+let authLimiter;
+
+export function setAuthLimiter(limiter) {
+    authLimiter = limiter;
+}
+
 router.get(
     '/',
     controller.getAll,
@@ -44,18 +50,21 @@ router.patch(
 
 router.post(
     '/register',
+    (req, res, next) => authLimiter(req, res, next),
     validation(schema.register, 'body'),
     controller.register,
 );
 
 router.post(
     '/login',
+    (req, res, next) => authLimiter(req, res, next),
     validation(schema.login, 'body'),
     controller.login,
 );
 
 router.post(
     '/activate',
+    (req, res, next) => authLimiter(req, res, next),
     validation(schema.activate, 'body'),
     controller.activate,
 );
@@ -78,20 +87,24 @@ router.post(
 
 router.post(
     '/resend-code',
+    (req, res, next) => authLimiter(req, res, next),
     controller.resendCode,
 );
 
 router.post(
     '/sendCode',
+    (req, res, next) => authLimiter(req, res, next),
     controller.sendResetCodeForPassword,
 );
 
 router.post(
+    (req, res, next) => authLimiter(req, res, next),
     '/resetActivate',
     controller.resetCodeCheck,
 );
 
 router.post(
+    (req, res, next) => authLimiter(req, res, next),
     '/resendResetCode',
     controller.resendResetCode,
 );

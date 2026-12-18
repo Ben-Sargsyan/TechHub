@@ -1,50 +1,44 @@
 import 'dotenv/config';
 import morgan from 'morgan';
-import {createServer} from 'http';
+import { createServer } from 'http';
 import { Server } from 'socket.io';
 import setupChatSocket from './sockets/chat.socket.js';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import {fileURLToPath} from 'url';
+import { fileURLToPath } from 'url';
 import path from 'path';
-import redis from './services/cacheServices.js';
+
+import redis, { redisClient } from './services/cacheServices.js';
+import { createApiLimiter, createAuthLimiter } from './middlewares/rateLimit.js';
+import { setAuthLimiter } from './routes/users.js';
 
 import './migrate.js';
 import './models/index.js';
 
 import errorHandler from './middlewares/errorHandler.js';
-import sessionMiddleware from "./config/session.js";
+import sessionMiddleware from './config/session.js';
+import routes from './routes/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-import routes from './routes/index.js'
-
 const app = express();
+const server = createServer(app);
 
-const {PORT, COOKIE_SECRET} = process.env;
+const io = new Server(server);
+
+const { PORT, COOKIE_SECRET } = process.env;
 
 app.set('views', path.resolve('views'));
 app.set('view engine', 'ejs');
 
 app.use(morgan('dev'));
 app.use(express.json());
-app.use(sessionMiddleware);
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, 'public')));
+
 app.use(cookieParser(COOKIE_SECRET));
+app.use(sessionMiddleware);
 
-app.use(routes);
-
-app.get('/socket-test', (req, res) => {
-    res.render('socket-test');
-});
-
-app.use(errorHandler.notFound);
-app.use(errorHandler.errors);
-
-const server = createServer(app);
-
-const io = new Server(server);
+app.use(express.static(path.join(__dirname, 'public')));
 
 io.engine.use(sessionMiddleware);
 
@@ -79,11 +73,37 @@ io.on('connection', (socket) => {
 setupChatSocket(io);
 
 async function startServer() {
-    await redis.connectRedis();
+    try {
+        await redis.connectRedis();
 
-    server.listen(PORT, () => {
-        console.log('Server started on port', PORT);
-    });
+        if (!redisClient.isReady) {
+            throw new Error('Redis is not available. Server cannot start.');
+        }
+
+        const apiLimiter = createApiLimiter();
+        const authLimiter = createAuthLimiter();
+
+        setAuthLimiter(authLimiter);
+
+        app.use(apiLimiter);
+
+        app.get('/socket-test', (req, res) => {
+            res.render('socket-test');
+        });
+
+        app.use(routes);
+
+        app.use(errorHandler.notFound);
+        app.use(errorHandler.errors);
+
+        server.listen(PORT, () => {
+            console.log('Server started on port', PORT);
+        });
+
+    } catch (error) {
+        console.error('Server startup failed:', error.message);
+        process.exit(1);
+    }
 }
 
 startServer();
