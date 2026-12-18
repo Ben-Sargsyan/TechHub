@@ -2,6 +2,7 @@ import HttpErrors from 'http-errors';
 import Stores from '../models/Stores.js';
 import fs from 'fs/promises';
 import path from 'path';
+import cacheServices from '../services/cacheServices.js';
 
 export default {
   async create(req, res, next) {
@@ -24,6 +25,8 @@ export default {
         phone,
       });
 
+      await cacheServices.deleteCacheByPattern('stores:*');
+
       res.status(200).json({
         message: 'Store created successfully.',
         store,
@@ -40,21 +43,37 @@ export default {
 
       const offset = (page - 1) * limit;
 
+      const cacheKey = `stores:all:page:${page}:limit:${limit}`;
+
+      const cachedStores = await cacheServices.getCache(cacheKey);
+
+      if (cachedStores) {
+          console.log('Stores cache hit');
+
+          return res.status(200).json(cachedStores);
+      }
+
+      console.log('Stores cache miss');
+
       const {count, rows} = await Stores.findAndCountAll({
         limit,
         offset,
         order: [["id", "DESC"]],
       });
 
-      res.status(200).json({
-        stores: rows,
-        pagination: {
-          total: count,
-          page,
-          limit,
-          totalPages: Math.ceil(count / limit),
-        },
-      });
+      const responseData = {
+          stores: rows,
+          pagination: {
+              total: count,
+              page,
+              limit,
+              totalPages: Math.ceil(count / limit),
+          },
+      };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -63,6 +82,18 @@ export default {
   async getById(req, res, next) {
     try {
       const {id} = req.params;
+
+      const cacheKey = `stores:id:${id}`;
+
+      const cachedStores = await cacheServices.getCache(cacheKey);
+
+      if (cachedStores) {
+          console.log('Stores cache hit');
+
+          return res.status(200).json(cachedStores);
+      }
+
+      console.log('Stores cache miss');
 
       const store = await Stores.findByPk(id);
 
@@ -74,9 +105,11 @@ export default {
         });
       }
 
-      res.status(200).json({
-        store,
-      });
+      const responseData = { store };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -106,6 +139,8 @@ export default {
       }
 
       await store.update(updateData);
+
+      await cacheServices.deleteCacheByPattern('stores:*');
 
       res.status(200).json({
         message: 'Store updated successfully.',
@@ -142,6 +177,8 @@ export default {
       }
 
       await store.destroy();
+
+      await cacheServices.deleteCacheByPattern('stores:*');
 
       res.status(200).json({
         message: 'Store deleted successfully.',
