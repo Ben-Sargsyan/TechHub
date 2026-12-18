@@ -172,11 +172,11 @@ export default {
         });
       }
 
-      await cacheServices.setCache(cacheKey, product, 60);
+      const responseData = { product };
 
-      res.status(200).json({
-        product,
-      });
+      await cacheServices.setCache(cacheKey, responseData, 60);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }

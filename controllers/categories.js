@@ -2,6 +2,7 @@ import HttpErrors from 'http-errors';
 import Categories from '../models/Categories.js';
 import fs from 'fs/promises';
 import path from 'path';
+import cacheServices from '../services/cacheServices.js';
 
 export default {
   async create(req, res, next) {
@@ -28,6 +29,8 @@ export default {
         name,
         icon: req.file.filename,
       });
+
+      await cacheServices.deleteCacheByPattern('categories:*');
 
       res.status(200).json({
         message: 'Category created successfully.',
@@ -63,6 +66,8 @@ export default {
 
       await category.update(updateData);
 
+      await cacheServices.deleteCacheByPattern('categories:*');
+
       res.status(200).json({
         message: 'Category updated successfully.',
       });
@@ -78,21 +83,37 @@ export default {
 
       const offset = (page - 1) * limit;
 
+      const cacheKey = `categories:all:page:${page}:limit:${limit}`;
+
+      const cachedCategories = await cacheServices.getCache(cacheKey);
+
+      if (cachedCategories) {
+          console.log('Categories cache hit');
+
+          return res.status(200).json(cachedCategories);
+      }
+
+      console.log('Categories cache miss');
+
       const {count, rows} = await Categories.findAndCountAll({
         limit,
         offset,
         order: [["id", "DESC"]],
       });
 
-      res.status(200).json({
-        categories: rows,
-        pagination: {
-          total: count,
-          page,
-          limit,
-          totalPages: Math.ceil(count / limit),
-        },
-      });
+      const responseData = {
+          categories: rows,
+          pagination: {
+              total: count,
+              page,
+              limit,
+              totalPages: Math.ceil(count / limit),
+          },
+      };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -101,6 +122,18 @@ export default {
   async getById(req, res, next) {
     try {
       const {id} = req.params;
+
+      const cacheKey = `categories:id:${id}`;
+
+      const cachedCategories = await cacheServices.getCache(cacheKey);
+
+      if (cachedCategories) {
+          console.log('Categories cache hit');
+
+          return res.status(200).json(cachedCategories);
+      }
+
+      console.log('Categories cache miss');
 
       const category = await Categories.findByPk(id);
 
@@ -112,9 +145,11 @@ export default {
         });
       }
 
-      res.status(200).json({
-        category,
-      });
+      const responseData = { category };
+
+      await cacheServices.setCache(cacheKey, responseData, 86400);
+
+      res.status(200).json(responseData);
     } catch (e) {
       next(e);
     }
@@ -147,6 +182,8 @@ export default {
       }
 
       await category.destroy();
+
+      await cacheServices.deleteCacheByPattern('categories:*');
 
       res.status(200).json({
         message: 'Category deleted successfully.',
