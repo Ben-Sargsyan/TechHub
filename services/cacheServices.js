@@ -1,35 +1,32 @@
 import { createClient } from 'redis';
-
-const {REDIS_URL} = process.env;
+import {redis_v1} from "googleapis";
 
 const redisClient = createClient({
-    url: REDIS_URL,
+    url: process.env.REDIS_URL || 'redis://localhost:6379',
 });
 
 redisClient.on('error', (err) => {
-    console.error('Redis Client Error: ', err);
+    console.error('Redis Client Error:', err.message);
 });
-
-let isConnected = false;
 
 export default {
     async connectRedis() {
         try {
-            await redisClient.connect();
+            if (redisClient.isOpen) {
+                return;
+            }
 
-            isConnected = true;
+            await redisClient.connect();
 
             console.log('Redis Client Connected');
         } catch (e) {
-            isConnected = false;
-
             console.error('Redis connection failed:', e.message);
             console.log('TechHub will continue without Redis cache.');
         }
     },
 
     async getCache(key) {
-        if (!isConnected) {
+        if (!redisClient.isReady) {
             return null;
         }
 
@@ -44,17 +41,15 @@ export default {
     },
 
     async setCache(key, value, ttl = 60) {
-        if (!isConnected) {
-            return null;
+        if (!redisClient.isReady) {
+            return;
         }
 
         try {
             await redisClient.set(
                 key,
                 JSON.stringify(value),
-                {
-                    EX: ttl,
-                }
+                { EX: ttl }
             );
         } catch (e) {
             console.error('Redis SET error:', e.message);
@@ -62,8 +57,8 @@ export default {
     },
 
     async deleteCache(key) {
-        if (!isConnected) {
-            return null;
+        if (!redisClient.isReady) {
+            return;
         }
 
         try {
@@ -71,5 +66,24 @@ export default {
         } catch (e) {
             console.error('Redis DELETE error:', e.message);
         }
+    },
+
+    async deleteCacheByPattern(pattern) {
+        if (!redisClient.isReady) {
+            return;
+        }
+
+        try {
+            for await (const key of redisClient.scanIterator({
+                MATCH: pattern,
+                COUNT: 100,
+            })) {
+                await redisClient.del(key);
+            }
+
+            console.log(`Redis cache cleared: ${pattern}`);
+        } catch (e) {
+            console.error('Redis DELETE BY PATTERN error:', e.message);
+        }
     }
-}
+};
