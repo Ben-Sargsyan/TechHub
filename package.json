@@ -42,6 +42,7 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@types/md5": "^2.3.6",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   }
