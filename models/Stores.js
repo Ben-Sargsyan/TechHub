@@ -35,7 +35,7 @@ Stores.init({
     sequelize: db,
     modelName: 'stores',
     tableName: 'stores',
-    timeStamp: true,
+    timestamps: true,
   },
 );
 
