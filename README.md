@@ -205,7 +205,7 @@ The database includes entities for:
 - Product Images
 - Stores
 - Product Stores
-- Specifications
+- Specification
 - Favorites
 - Comparisons
 - Carts
