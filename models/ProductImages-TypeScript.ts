@@ -6,7 +6,7 @@ import {
     type CreationOptional
 } from "sequelize";
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class ProductImages extends Model <
 InferAttributes<ProductImages>,

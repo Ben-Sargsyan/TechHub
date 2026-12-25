@@ -8,7 +8,7 @@ import {
 
 import type {chatStatus} from "../types/chatConversation.js";
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class ChatConversations extends Model<
     InferAttributes<ChatConversations>,

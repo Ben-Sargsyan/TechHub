@@ -8,7 +8,7 @@ import {
 
 import type {senderRole} from "../types/chatMessage.js";
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class ChatMessages extends Model <
 InferAttributes<ChatMessages>,

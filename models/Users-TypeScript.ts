@@ -7,7 +7,7 @@ import {
 } from 'sequelize';
 
 import md5 from 'md5';
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 import type {
     UserRole,

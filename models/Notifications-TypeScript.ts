@@ -8,7 +8,7 @@ import {
 
 import type { recipientRole, notificationType } from "../types/notification.js";
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class Notifications extends Model <
 InferAttributes<Notifications>,

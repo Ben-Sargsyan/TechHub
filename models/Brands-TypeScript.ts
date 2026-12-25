@@ -6,7 +6,7 @@ import {
     type InferCreationAttributes
 } from 'sequelize';
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class Brands extends Model<
     InferAttributes<Brands>,

@@ -1,8 +1,8 @@
-import HttpErrors from 'http-errors';
+import HttpError from 'http-errors';
 
 export default {
   notFound(req, res, next) {
-    next(new HttpErrors(404, 'Not Found'));
+    next(new HttpError(404, 'Not Found'));
   },
 
   errors(err, req, res, next) {

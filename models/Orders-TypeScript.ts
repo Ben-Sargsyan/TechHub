@@ -8,7 +8,7 @@ import {
 
 import type {orderStatus} from "../types/order.js";
 
-import db from '../clients/db.sequelize.js';
+import db from '../clients/db.sequelize-TypeScript.js';
 
 class Orders extends Model <
 InferAttributes<Orders>,
