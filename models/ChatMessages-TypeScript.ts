@@ -20,6 +20,8 @@ InferCreationAttributes<ChatMessages>
     declare senderRole: senderRole;
     declare message: string;
     declare isRead: CreationOptional<boolean>;
+    declare createdAt: CreationOptional<Date>;
+    declare updatedAt: CreationOptional<Date>;
 }
 
 ChatMessages.init({
@@ -53,7 +55,17 @@ ChatMessages.init({
         type: DataTypes.BOOLEAN,
         allowNull: false,
         defaultValue: false
-    }
+    },
+
+    createdAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+
+    updatedAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
 }, {
     sequelize: db,
     modelName: 'chatMessages',

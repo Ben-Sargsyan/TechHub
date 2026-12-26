@@ -6,13 +6,13 @@ import {
     type CreationOptional,
 } from "sequelize";
 
-import type { recipientRole, notificationType } from "../types/notification.js";
+import type {recipientRole, notificationType} from "../types/notification.js";
 
 import db from '../clients/db.sequelize-TypeScript.js';
 
 class Notifications extends Model <
-InferAttributes<Notifications>,
-InferCreationAttributes<Notifications>
+    InferAttributes<Notifications>,
+    InferCreationAttributes<Notifications>
 > {
     declare id: CreationOptional<number>;
     declare recipientId: number;
@@ -23,6 +23,8 @@ InferCreationAttributes<Notifications>
     declare title: string;
     declare message: string;
     declare isRead: CreationOptional<boolean>;
+    declare createdAt: CreationOptional<Date>;
+    declare updatedAt: CreationOptional<Date>;
 }
 
 Notifications.init({
@@ -71,6 +73,16 @@ Notifications.init({
             type: DataTypes.BOOLEAN,
             allowNull: false,
             defaultValue: false,
+        },
+
+        createdAt: {
+            type: DataTypes.DATE,
+            allowNull: false,
+        },
+
+        updatedAt: {
+            type: DataTypes.DATE,
+            allowNull: false,
         },
     }, {
         sequelize: db,
