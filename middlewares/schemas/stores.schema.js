@@ -15,7 +15,7 @@ export default {
         phone: Joi.string().required(),
     }),
 
-    delete: {
+    delete: Joi.object({
         id: Joi.number().required(),
-    },
+    }),
 }

@@ -7,6 +7,9 @@ declare module 'express-session' {
             id: number;
             role: 'admin' | 'user';
         };
+
+        verifyEmail?: string;
+        resetEmail?: string;
     }
 }
 
