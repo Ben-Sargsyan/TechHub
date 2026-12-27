@@ -34,7 +34,7 @@ services:
 
     volumes:
       - techhub_uploads:/app/public/media
-      - ./certs/ca.pem:/app/certs/ca.pem:ro
+      - ./certs/isrgrootx1.pem:/app/certs/isrgrootx1.pem:ro
 
     depends_on:
       redis:

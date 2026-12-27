@@ -4,6 +4,9 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
 
+    "rootDir": "./",
+    "outDir": "./dist",
+
     "types": ["node"],
 
     "allowJs": true,
@@ -19,8 +22,8 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
 
-    "allowImportingTsExtensions": true,
-    "noEmit": true
+    "rewriteRelativeImportExtensions": true
+
   },
   "include": ["**/*.ts", "**/*.d.ts"],
   "exclude": ["node_modules", "dist"]

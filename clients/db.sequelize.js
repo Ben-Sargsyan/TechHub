@@ -10,7 +10,7 @@ const {
 } = process.env;
 
 const ca = readFileSync(
-    new URL('../certs/ca.pem', import.meta.url),
+    new URL('../certs/isrgrootx1.pem', import.meta.url),
     'utf8'
 );
 
