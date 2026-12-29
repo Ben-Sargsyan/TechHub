@@ -10,6 +10,13 @@ router.get('/:userId', (req, res) => {
 });
 
 router.post(
+    '/:orderId/pay',
+    controller.createPayment,
+);
+
+router.get('/:orderId/verify-payment', controller.verifyPayment);
+
+router.post(
   '/',
   controller.createOrder,
 );

@@ -1,11 +1,10 @@
-import {DataTypes, Model} from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import db from '../clients/db.sequelize.js';
 
-class Orders extends Model {
+class Orders extends Model {}
 
-}
-
-Orders.init({
+Orders.init(
+    {
         id: {
             type: DataTypes.BIGINT,
             primaryKey: true,
@@ -30,6 +29,9 @@ Orders.init({
         email: {
             type: DataTypes.STRING,
             allowNull: false,
+            validate: {
+                isEmail: true,
+            },
         },
 
         address: {
@@ -48,19 +50,28 @@ Orders.init({
         },
 
         status: {
-            type: DataTypes.ENUM('pending', 'processing', 'shipped', 'completed', 'cancelled'),
+            type: DataTypes.ENUM(
+                'pending',
+                'processing',
+                'shipped',
+                'completed',
+                'cancelled'
+            ),
+            allowNull: false,
             defaultValue: 'pending',
         },
 
         totalPrice: {
-            type: DataTypes.STRING,
+            type: DataTypes.DECIMAL(10, 2),
+            allowNull: false,
         },
-    }, {
+    },
+    {
         sequelize: db,
         modelName: 'orders',
         tableName: 'orders',
         timestamps: true,
-    },
+    }
 );
 
 export default Orders;

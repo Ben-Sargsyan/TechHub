@@ -9,10 +9,8 @@ const {
     MY_SQL_DATABASE,
 } = process.env;
 
-const ca = readFileSync(
-    new URL('../certs/ca.pem', import.meta.url),
-    'utf8'
-);
+const ca = readFileSync('/etc/ssl/certs/ca-certificates.crt', 'utf8');
+
 
 const sequelize = new Sequelize(
     MY_SQL_DATABASE,
@@ -26,6 +24,7 @@ const sequelize = new Sequelize(
 
         dialectOptions: {
             ssl: {
+                minVersion: 'TLSv1.2',
                 ca,
                 rejectUnauthorized: true
             }

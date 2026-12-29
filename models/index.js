@@ -12,10 +12,10 @@ import Carts from './Carts.js';
 import CartItems from './CartItems.js';
 import Orders from './Orders.js';
 import OrderItems from './OrderItems.js';
-import PaymentMethods from "./PaymentMethods.js";
 import ChatConversations from './ChatConversations.js';
 import ChatMessages from './ChatMessages.js';
 import Notifications from './Notifications.js';
+import Payments from './Payments.js';
 
 Categories.hasMany(Products, {
     foreignKey: 'categoryId',
@@ -40,25 +40,21 @@ Products.belongsTo(Brands, {
 Products.hasMany(ProductImages, {
     foreignKey: 'productId',
     as: 'images',
-    onDelete: 'CASCADE',
 });
 
 ProductImages.belongsTo(Products, {
     foreignKey: 'productId',
     as: 'product',
-    onDelete: 'CASCADE',
 });
 
 Products.hasOne(Specifications, {
     foreignKey: 'productId',
     as: 'specification',
-    onDelete: 'CASCADE',
 });
 
 Specifications.belongsTo(Products, {
     foreignKey: 'productId',
     as: 'product',
-    onDelete: 'CASCADE',
 });
 
 Products.belongsToMany(Stores, {
@@ -78,13 +74,11 @@ Stores.belongsToMany(Products, {
 Products.hasMany(ProductStores, {
     foreignKey: 'productId',
     as: 'prices',
-    onDelete: 'CASCADE',
 });
 
 ProductStores.belongsTo(Products, {
     foreignKey: 'productId',
     as: 'product',
-    onDelete: 'CASCADE',
 });
 
 Stores.hasMany(ProductStores, {
@@ -110,13 +104,11 @@ Favorites.belongsTo(Users, {
 Products.hasMany(Favorites, {
     foreignKey: 'productId',
     as: 'favorites',
-    onDelete: 'CASCADE',
 });
 
 Favorites.belongsTo(Products, {
     foreignKey: 'productId',
     as: 'product',
-    onDelete: 'CASCADE',
 });
 
 Users.hasMany(Comparison, {
@@ -161,7 +153,7 @@ CartItems.belongsTo(Carts, {
 
 Products.hasMany(CartItems, {
     foreignKey: 'productId',
-    as: 'cartItems'
+    as: 'cartItems',
 });
 
 CartItems.belongsTo(Products, {
@@ -199,79 +191,72 @@ OrderItems.belongsTo(Products, {
     as: 'product',
 });
 
-Users.hasMany(PaymentMethods, {
-    foreignKey: 'userId',
-    as: 'paymentMethods',
-    onDelete: 'CASCADE',
-});
-
-PaymentMethods.belongsTo(Users, {
-    foreignKey: 'userId',
-    as: 'user',
-});
-
-
 Users.hasMany(ChatConversations, {
     foreignKey: 'userId',
     as: 'chatConversations',
-    onDelete: 'CASCADE'
 });
 
 ChatConversations.belongsTo(Users, {
     foreignKey: 'userId',
-    as: 'user'
+    as: 'user',
 });
 
 ChatConversations.hasMany(ChatMessages, {
     foreignKey: 'conversationId',
     as: 'messages',
-    onDelete: 'CASCADE'
 });
 
 ChatMessages.belongsTo(ChatConversations, {
     foreignKey: 'conversationId',
-    as: 'conversation'
+    as: 'conversation',
 });
 
 Users.hasMany(ChatMessages, {
     foreignKey: 'senderId',
-    as: 'sentChatMessages'
+    as: 'sentChatMessages',
 });
 
 ChatMessages.belongsTo(Users, {
     foreignKey: 'senderId',
-    as: 'sender'
+    as: 'sender',
 });
 
 Users.hasMany(Notifications, {
     foreignKey: 'recipientId',
     as: 'notifications',
-    onDelete: 'CASCADE'
 });
 
 Notifications.belongsTo(Users, {
     foreignKey: 'recipientId',
-    as: 'recipient'
+    as: 'recipient',
 });
 
 ChatConversations.hasMany(Notifications, {
     foreignKey: 'conversationId',
     as: 'notifications',
-    onDelete: 'CASCADE'
 });
 
 Notifications.belongsTo(ChatConversations, {
     foreignKey: 'conversationId',
-    as: 'conversation'
+    as: 'conversation',
 });
 
 ChatMessages.hasMany(Notifications, {
     foreignKey: 'messageId',
     as: 'notifications',
-    onDelete: 'CASCADE'
 });
 
 Notifications.belongsTo(ChatMessages, {
     foreignKey: 'messageId',
-    as: 'chatMessage'
+    as: 'chatMessage',
+});
+
+Orders.hasMany(Payments, {
+    foreignKey: 'orderId',
+    as: 'payments',
+});
+
+Payments.belongsTo(Orders, {
+    foreignKey: 'orderId',
+    as: 'order',
 });

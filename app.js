@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import morgan from 'morgan';
+import paynetWebhook from './controllers/paynet.webhook.js';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import setupChatSocket from './sockets/chat.socket.js';
@@ -11,9 +12,10 @@ import path from 'path';
 import redis, { redisClient } from './services/cacheServices.js';
 import { createApiLimiter, createAuthLimiter } from './middlewares/rateLimit.js';
 import { setAuthLimiter } from './routes/users.js';
+import migrate from './migrate.js';
 
-import './migrate.js';
-import './models/index.js';
+await migrate();
+
 
 import errorHandler from './middlewares/errorHandler.js';
 import sessionMiddleware from './config/session.js';
@@ -22,6 +24,9 @@ import routes from './routes/index.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
+
+app.set('trust proxy', 1);
+
 const server = createServer(app);
 
 const io = new Server(server);
@@ -32,6 +37,13 @@ app.set('views', path.resolve('views'));
 app.set('view engine', 'ejs');
 
 app.use(morgan('dev'));
+
+app.post(
+    '/webhooks/paynet',
+    express.raw({ type: '*/*' }),
+    paynetWebhook
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 

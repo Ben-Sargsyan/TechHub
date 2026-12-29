@@ -1,17 +1,17 @@
-import {DataTypes, Model} from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import db from '../clients/db.sequelize.js';
 
-class CartItems extends Model {
-}
+class CartItems extends Model {}
 
-CartItems.init({
+CartItems.init(
+    {
         id: {
             type: DataTypes.BIGINT,
             primaryKey: true,
             autoIncrement: true,
         },
 
-        cardId: {
+        cartId: {
             type: DataTypes.BIGINT,
             allowNull: false,
         },
@@ -22,15 +22,21 @@ CartItems.init({
         },
 
         count: {
-            type: DataTypes.STRING,
+            type: DataTypes.INTEGER,
+            allowNull: false,
             defaultValue: 1,
+            validate: {
+                min: 1,
+                isInt: true,
+            },
         },
-    }, {
+    },
+    {
         sequelize: db,
         modelName: 'cartItems',
         tableName: 'cartItems',
         timestamps: true,
-    },
+    }
 );
 
 export default CartItems;

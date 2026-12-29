@@ -98,14 +98,14 @@ router.post(
 );
 
 router.post(
-    (req, res, next) => authLimiter(req, res, next),
     '/resetActivate',
+    (req, res, next) => authLimiter(req, res, next),
     controller.resetCodeCheck,
 );
 
 router.post(
-    (req, res, next) => authLimiter(req, res, next),
     '/resendResetCode',
+    (req, res, next) => authLimiter(req, res, next),
     controller.resendResetCode,
 );
 

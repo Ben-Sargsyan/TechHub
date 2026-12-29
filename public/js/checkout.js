@@ -1,655 +1,308 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     const shippingStep = document.getElementById('shippingStep');
-    const paymentStep = document.getElementById('paymentStep');
     const confirmationStep = document.getElementById('confirmationStep');
 
     const progressShipping = document.getElementById('progressShipping');
-    const progressPayment = document.getElementById('progressPayment');
     const progressConfirmation = document.getElementById('progressConfirmation');
 
     const continuePayment = document.getElementById('continuePayment');
-    const backShipping = document.getElementById('backShipping');
-    const placeOrder = document.getElementById('placeOrder');
 
-    continuePayment.addEventListener('click', () => {
+    let currentOrderId = null;
+    let isCreatingOrder = false;
+    let isCreatingPayment = false;
 
-        if (!validateShipping()) {
+    const itemsCount = localStorage.getItem('itemsCount');
+    const subtotal = localStorage.getItem('subtotal');
+    const total = localStorage.getItem('total');
+
+    const summaryCount = document.getElementById('summaryCount');
+    const checkoutSubtotal = document.getElementById('checkoutSubtotal');
+    const checkoutTotal = document.getElementById('checkoutTotal');
+
+    if (summaryCount) summaryCount.textContent = `${itemsCount || 0} items`;
+    if (checkoutSubtotal) checkoutSubtotal.textContent = `AMD ${subtotal || 0}`;
+    if (checkoutTotal) checkoutTotal.textContent = `AMD ${total || 0}`;
+
+    async function getInfoUser() {
+        try {
+            const response = await fetch('/users/api/profile');
+
+            if (!response.ok) {
+                throw new Error('Failed to load user profile');
+            }
+
+            const data = await response.json();
+
+            document.getElementById('email').value = data.userData.email || '';
+            document.getElementById('phone').value = data.userData.phoneNumber || '';
+            document.getElementById('fullName').value = data.userData.name || '';
+
+        } catch (error) {
+            console.error('USER PROFILE ERROR:', error);
+        }
+    }
+
+    getInfoUser();
+
+    function validateShipping() {
+        const fields = [
+            document.getElementById('fullName'),
+            document.getElementById('phone'),
+            document.getElementById('email'),
+            document.getElementById('address'),
+            document.getElementById('city'),
+            document.getElementById('postalCode')
+        ];
+
+        let valid = true;
+
+        fields.forEach(field => {
+            field.classList.remove('error');
+
+            if (!field.value.trim()) {
+                field.classList.add('error');
+                valid = false;
+            }
+        });
+
+        if (!valid) {
+            alert('Please fill in all required fields.');
+        }
+
+        return valid;
+    }
+
+    continuePayment.addEventListener('click', async () => {
+        if (isCreatingOrder || !validateShipping()) {
             return;
         }
 
-        shippingStep.classList.remove('active');
-        paymentStep.classList.add('active');
-
-        progressShipping.classList.remove('active');
-        progressShipping.classList.add('completed');
-
-        progressPayment.classList.add('active');
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-    });
-
-    backShipping.addEventListener('click', () => {
-
-        paymentStep.classList.remove('active');
-        shippingStep.classList.add('active');
-
-        progressPayment.classList.remove('active');
-
-        progressShipping.classList.remove('completed');
-        progressShipping.classList.add('active');
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-    });
-
-    const paymentOptions =
-        document.querySelectorAll('.payment-option');
-
-    paymentOptions.forEach(option => {
-
-        option.addEventListener('click', () => {
-
-            paymentOptions.forEach(item => {
-                item.classList.remove('selected');
-            });
-
-            option.classList.add('selected');
-
-            const radio =
-                option.querySelector('input[type="radio"]');
-
-            radio.checked = true;
-
-            const paymentMethod = radio.value;
-
-            const cardDetails =
-                document.getElementById('cardDetails');
-
-            if (paymentMethod === 'cash') {
-
-                cardDetails.style.display = 'none';
-
-            } else {
-
-                cardDetails.style.display = 'block';
-
-            }
-
-        });
-
-    });
-
-    placeOrder.addEventListener('click', async () => {
-
-        const paymentMethod =
-            document.querySelector(
-                'input[name="paymentMethod"]:checked'
-            ).value;
-
-
-        if (paymentMethod !== 'cash') {
-
-            if (!validatePayment()) {
-                return;
-            }
-
-        }
-
         try {
+            isCreatingOrder = true;
+            continuePayment.disabled = true;
+            continuePayment.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Creating order...
+        `;
 
-            placeOrder.disabled = true;
-
-            placeOrder.innerHTML = `
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Processing...
-            `;
-
-            const orderId = localStorage.getItem('ordersId');
-
-            console.log(orderId);
-
-            const response = await fetch('/order-items', {
+            const orderResponse = await fetch('/orders', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({orderId: orderId}),
+                body: JSON.stringify({
+                    fullName: document.getElementById('fullName').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    address: document.getElementById('address').value.trim(),
+                    city: document.getElementById('city').value.trim(),
+                    postalCode: document.getElementById('postalCode').value.trim(),
+                })
             });
 
-            const data = await response.json();
+            const orderData = await orderResponse.json();
 
-            console.log(data);
+            if (!orderResponse.ok || !orderData.order?.id) {
+                throw new Error(orderData.message || 'Failed to create order');
+            }
 
-            const cartId = localStorage.getItem('cartId');
+            currentOrderId = orderData.order.id;
 
-            if (response.ok) {
-                const responseData = await fetch('/cartItems', {
-                    method: 'DELETE',
+            localStorage.setItem('ordersId', currentOrderId);
+
+            continuePayment.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Redirecting to Paynet...
+        `;
+
+            const paymentResponse = await fetch(
+                `/orders/${currentOrderId}/pay`,
+                {
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({cardId: Number(cartId)}),
-                });
-
-                const data2 = await responseData.json();
-
-                console.log(data2);
-            }
-
-            await new Promise(resolve => {
-                setTimeout(resolve, 700);
-            });
-
-
-            showConfirmation();
-
-
-        } catch (error) {
-
-            console.error(
-                'PLACE ORDER ERROR:',
-                error
-            );
-
-            placeOrder.disabled = false;
-
-            placeOrder.innerHTML = `
-                Place Order
-                <i class="fa-solid fa-arrow-right"></i>
-            `;
-
-        }
-
-    });
-
-    function validateShipping() {
-
-        const fullName =
-            document.getElementById('fullName');
-
-        const phone =
-            document.getElementById('phone');
-
-        const email =
-            document.getElementById('email');
-
-        const address =
-            document.getElementById('address');
-
-        const city =
-            document.getElementById('city');
-
-        const postalCode =
-            document.getElementById('postalCode');
-
-
-        const fields = [
-            fullName,
-            phone,
-            email,
-            address,
-            city,
-            postalCode
-        ];
-
-
-        let valid = true;
-
-
-        fields.forEach(field => {
-
-            field.classList.remove('error');
-
-
-            if (!field.value.trim()) {
-
-                field.classList.add('error');
-
-                valid = false;
-
-            }
-
-        });
-
-
-        if (!valid) {
-
-            alert(
-                'Please fill in all required fields.'
-            );
-
-        }
-
-
-        return valid;
-
-    }
-
-    function validatePayment() {
-
-        const cardNumber =
-            document.getElementById('cardholderNumber');
-
-        const expiration =
-            document.getElementById('expiryDate');
-
-        const cvv =
-            document.getElementById('cvv');
-
-
-        const fields = [
-            cardNumber,
-            expiration,
-            cvv
-        ];
-
-
-        let valid = true;
-
-
-        fields.forEach(field => {
-
-            field.classList.remove('error');
-
-
-            if (!field.value.trim()) {
-
-                field.classList.add('error');
-
-                valid = false;
-
-            }
-
-        });
-
-
-        if (!valid) {
-
-            alert(
-                'Please fill in your card details.'
-            );
-
-        }
-
-
-        return valid;
-
-    }
-
-    function showConfirmation() {
-
-        paymentStep.classList.remove('active');
-
-        confirmationStep.classList.add('active');
-
-
-        progressPayment.classList.remove('active');
-        progressPayment.classList.add('completed');
-
-        progressConfirmation.classList.add('active');
-
-        const orderDate =
-            document.getElementById('orderDate');
-
-        orderDate.textContent =
-            new Date().toLocaleDateString(
-                'en-US',
-                {
-                    month: 'short',
-                    day: '2-digit',
-                    year: 'numeric'
+                    }
                 }
             );
 
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-    }
-
-});
-
-const itemsCount = localStorage.getItem('itemsCount');
-const subtotal = localStorage.getItem('subtotal');
-const total = localStorage.getItem('total');
-
-const summaryCount = document.getElementById('summaryCount');
-const checkoutSubtotal = document.getElementById('checkoutSubtotal');
-const checkoutTotal = document.getElementById('checkoutTotal');
-
-summaryCount.textContent = `${itemsCount} items`;
-checkoutSubtotal.textContent = `AMD ${subtotal}`;
-checkoutTotal.textContent = `AMD ${total}`;
-
-let paymentMethods = [];
-
-async function getPaymentMethods() {
-
-    try {
-
-        const response = await fetch('/payment-methods');
-
-        if (!response.ok) {
-            throw new Error('Failed to load payment methods');
-        }
-
-        const data = await response.json();
-
-        console.log('PAYMENT METHODS:', data);
-
-        paymentMethods = data.paymentMethods || [];
-
-        renderPaymentMethods(paymentMethods);
-
-    } catch (error) {
-
-        console.error(
-            'Error loading payment methods:',
-            error
-        );
-
-    }
-}
-
-
-function renderPaymentMethods(paymentMethods) {
-
-    const container =
-        document.getElementById('paymentMethodsList');
-
-    container.innerHTML = '';
-
-
-    if (!paymentMethods || paymentMethods.length === 0) {
-        return;
-    }
-
-
-    paymentMethods.forEach((card, index) => {
-
-        const cardNumber =
-            card.cardholderNumber
-                .replace(/\s/g, '');
-
-        const lastFour =
-            cardNumber.slice(-4);
-
-        const maskedNumber =
-            `•••• •••• •••• ${lastFour}`;
-
-        const cardType =
-            getCardType(cardNumber);
-
-
-        const paymentOption =
-            document.createElement('label');
-
-        paymentOption.classList.add(
-            'payment-option',
-            'saved-payment-card'
-        );
-
-        paymentOption.dataset.payment = 'card';
-
-        paymentOption.dataset.paymentId =
-            card.id;
-
-
-        paymentOption.innerHTML = `
-
-            <input
-                type="radio"
-                name="paymentMethod"
-                value="card"
-                data-payment-id="${card.id}"
-                ${index === 0 ? 'checked' : ''}
-            >
-
-            <div class="payment-radio"></div>
-
-
-            <div class="checkout-card-preview ${cardType.class}">
-
-                <div class="saved-card-top">
-
-                    <strong>
-                        ${cardType.name}
-                    </strong>
-
-                    <i class="fa-solid fa-wifi"></i>
-
-                </div>
-
-
-                <div class="saved-card-number">
-                    ${maskedNumber}
-                </div>
-
-
-                <div class="saved-card-bottom">
-
-                    <div>
-
-                        <span>
-                            CARDHOLDER
-                        </span>
-
-                        <strong>
-                            ${card.cardholderName}
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>
-                            EXPIRES
-                        </span>
-
-                        <strong>
-                            ${card.expiryDate}
-                        </strong>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        const radio =
-            paymentOption.querySelector(
-                'input[type="radio"]'
-            );
-
-
-        radio.addEventListener('change', () => {
-
-            if (radio.checked) {
-
-                fillCardDetails(card);
-
+            const paymentData = await paymentResponse.json();
+
+            if (!paymentResponse.ok || !paymentData.checkoutUrl) {
+                throw new Error(
+                    paymentData.message || 'Could not start Paynet payment'
+                );
             }
 
-        });
+            localStorage.setItem(
+                'pendingPaynetOrderId',
+                currentOrderId
+            );
 
+            window.location.href = paymentData.checkoutUrl;
 
-        container.appendChild(paymentOption);
-
-        if (index === 0) {
-
-            fillCardDetails(card);
-
+        } catch (error) {
+            console.error('CHECKOUT ERROR:', error);
+            alert(error.message || 'Checkout failed.');
+        } finally {
+            isCreatingOrder = false;
+            continuePayment.disabled = false;
+            continuePayment.innerHTML = `
+            Pay with Paynet
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
         }
-
     });
 
-}
 
-function fillCardDetails(card) {
+    async function verifyPayment(orderId) {
+        continuePayment.disabled = true;
+        continuePayment.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Verifying payment...
+    `;
 
-    const cardNumberInput =
-        document.getElementById('cardholderNumber');
+        try {
+            for (let attempt = 0; attempt < 15; attempt++) {
+                const response = await fetch(
+                    `/orders/${orderId}/verify-payment`
+                );
 
-    const expirationInput =
-        document.getElementById('expiryDate');
+                const data = await response.json();
 
-    const cvvInput =
-        document.getElementById('cvv');
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || 'Payment verification failed'
+                    );
+                }
 
+                console.log('PAYMENT STATUS:', data);
 
-    if (!cardNumberInput ||
-        !expirationInput ||
-        !cvvInput) {
-        return;
+                if (data.status === 'completed') {
+                    console.log('Payment completed. Clearing cart...');
+
+                    await clearCart();
+
+                    console.log('Cart cleared successfully');
+
+                    localStorage.removeItem('pendingPaynetOrderId');
+
+                    showConfirmation(orderId);
+                    return;
+                }
+
+                if (
+                    data.status === 'failed' ||
+                    data.status === 'expired'
+                ) {
+                    localStorage.removeItem('pendingPaynetOrderId');
+
+                    throw new Error(
+                        'Payment was not completed. Please try again.'
+                    );
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+
+            alert('Payment is still being processed. Please try again shortly.');
+
+        } catch (error) {
+            console.error('PAYMENT VERIFICATION ERROR:', error);
+            alert(error.message || 'Could not verify payment.');
+
+        } finally {
+            continuePayment.disabled = false;
+            continuePayment.innerHTML = `
+            Pay with Paynet
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
+        }
     }
 
+    async function clearCart() {
+        const cartId = localStorage.getItem('cartId');
 
-    const cardNumber =
-        card.cardholderNumber
-            .replace(/\s/g, '');
+        console.log('CART ID:', cartId);
 
-    const formattedNumber =
-        cardNumber.match(/.{1,4}/g)?.join(' ') || '';
+        if (!cartId) {
+            throw new Error('Cart ID not found in localStorage');
+        }
 
-
-    cardNumberInput.value =
-        formattedNumber;
-
-
-    expirationInput.value =
-        card.expiryDate;
-
-    cvvInput.value = '';
-
-}
-
-
-function getCardType(cardNumber) {
-
-    if (/^4/.test(cardNumber)) {
-
-        return {
-            name: 'VISA',
-            class: 'visa-card'
-        };
-
-    }
-
-
-    if (/^5[1-5]/.test(cardNumber)) {
-
-        return {
-            name: 'MASTERCARD',
-            class: 'mastercard-card'
-        };
-
-    }
-
-
-    return {
-        name: 'CARD',
-        class: 'visa-card'
-    };
-}
-
-
-getPaymentMethods();
-
-async function getInfoUser() {
-    try {
-        const response = await fetch('/users/api/profile');
-
-        const data = await response.json();
-
-        const email = document.getElementById('email');
-        const phone = document.getElementById('phone');
-        const fullName = document.getElementById('fullName');
-
-        email.value = data.userData.email;
-        phone.value = data.userData.phoneNumber;
-        fullName.value = data.userData.name;
-
-    } catch (e) {
-        console.error(e);
-    }
-}
-
-getInfoUser();
-
-const tot = localStorage.getItem('total');
-console.log(tot);
-
-
-async function orderCreate() {
-    try {
-        const continuePayment = document.getElementById('continuePayment');
-        const orderNumberElement = document.getElementById('orderNumber');
-
-        const fullName = document.getElementById('fullName');
-        const phone = document.getElementById('phone');
-        const email = document.getElementById('email');
-        const address = document.getElementById('address');
-        const city = document.getElementById('city');
-        const postalCode = document.getElementById('postalCode');
-        const total = localStorage.getItem('total');
-
-        continuePayment.addEventListener('click', async() => {
-            const response = await fetch('/orders', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    fullName: fullName.value,
-                    phone: phone.value,
-                    email: email.value,
-                    address: address.value,
-                    city: city.value,
-                    postalCode: postalCode.value,
-                    totalPrice: Number(total),
-                }),
-            });
-
-            const data = await response.json();
-
-            console.log(data);
-
-            orderNumberElement.textContent = `#${data.order.id}`;
-
-            localStorage.setItem('ordersId', data.order.id);
+        const response = await fetch('/cartItems', {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                cartId: Number(cartId)
+            })
         });
-    } catch (e) {
-        console.error(e);
+
+        const result = await response.json();
+
+        console.log('CLEAR CART RESPONSE:', response.status, result);
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Failed to clear cart');
+        }
+
+        localStorage.removeItem('cartId');
+        localStorage.removeItem('itemsCount');
+        localStorage.removeItem('subtotal');
+        localStorage.removeItem('total');
     }
-}
 
-orderCreate();
+    function showConfirmation(orderId) {
+        shippingStep.classList.remove('active');
+        confirmationStep.classList.add('active');
 
+        progressShipping.classList.add('completed');
+        progressShipping.classList.remove('active');
 
-const ordersBtn = document.getElementById('ordersBtn');
+        progressConfirmation.classList.add('active');
 
-ordersBtn.addEventListener('click', async (e) => {
-    e.preventDefault();
+        const orderNumber = document.getElementById('orderNumber');
+        const orderDate = document.getElementById('orderDate');
 
-    const response = await fetch('/users/api/profile');
+        if (orderNumber) {
+            orderNumber.textContent = `#${orderId}`;
+        }
 
-    const data = await response.json();
+        if (orderDate) {
+            orderDate.textContent = new Date().toLocaleDateString('en-US', {
+                month: 'short',
+                day: '2-digit',
+                year: 'numeric'
+            });
+        }
 
-    if (response.ok) {
-        window.location.href = `/orders/${data.userData.id}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const pendingOrderId = localStorage.getItem('pendingPaynetOrderId');
+
+    if (pendingOrderId) {
+        currentOrderId = pendingOrderId;
+
+        verifyPayment(pendingOrderId);
+    }
+
+    const ordersBtn = document.getElementById('ordersBtn');
+
+    if (ordersBtn) {
+        ordersBtn.addEventListener('click', async (event) => {
+            event.preventDefault();
+
+            try {
+                const response = await fetch('/users/api/profile');
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = `/orders/${data.userData.id}`;
+                }
+            } catch (error) {
+                console.error('ORDERS REDIRECT ERROR:', error);
+            }
+        });
     }
 });

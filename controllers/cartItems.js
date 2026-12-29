@@ -44,10 +44,10 @@ export default {
                 });
             }
 
-            req.session.cardId = cart.id;
+            req.session.cartId = cart.id;
 
             const cartItems = await CartItems.create({
-                cardId: cart.id,
+                cartId: cart.id,
                 productId: productId,
             });
 
@@ -78,7 +78,7 @@ export default {
 
             const cartItems = await CartItems.findAll({
                 where: {
-                    cardId: cart.id,
+                    cartId: cart.id,
                 },
             });
 
@@ -115,6 +115,7 @@ export default {
             });
 
         } catch (e) {
+            console.log(e);
             next(e);
         }
     },
@@ -167,7 +168,7 @@ export default {
 
             const cartItem = await CartItems.findOne({
                 where: {
-                    cardId: cart.id,
+                    cartId: cart.id,
                     productId: productId
                 }
             });
@@ -208,29 +209,41 @@ export default {
         }
     },
 
+
     async allItemsDelete(req, res, next) {
         try {
-            const {cardId} = req.body;
+            const { cartId } = req.body;
+            const userId = req.session.user.id;
 
             const cart = await Carts.findOne({
                 where: {
-                    id: cardId,
-                },
+                    id: cartId,
+                    userId
+                }
             });
 
             if (!cart) {
                 throw new HttpErrors(404, {
                     errors: {
-                        message: 'Cart not found',
-                    },
+                        message: 'Cart not found'
+                    }
                 });
             }
 
-            res.status(200).json({
-                message: 'Successfully deleted',
+            const deletedCount = await CartItems.destroy({
+                where: {
+                    cartId: cart.id
+                }
             });
+
+            return res.status(200).json({
+                message: 'Cart cleared successfully',
+                deletedCount
+            });
+
         } catch (e) {
             next(e);
         }
     }
+
 }
